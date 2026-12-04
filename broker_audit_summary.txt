@@ -1,0 +1,9 @@
+Brokerage Disclosure Snapshot Parse Summary (2026-12-04T16:16:00)
+Source directory: C:\Users\iamna\FPM_Algorithmic_Lending\audit_snapshots
+Synthetic data: NONE (0 rows simulated)
+------------------------------------------------------------------------
+angelone_privacy_20261204_152859.html | Angel One Ltd. | words=1369 | N1=1 N2=0 W=0 E=0 T=0 S1=1 R=0
+geojit_terms_20261204_152859.html | Geojit Financial Services Ltd. | words=2416 | N1=1 N2=1 W=1 E=0 T=0 S1=1 R=1
+upstox_privacy_20261204_152859.html | RKSV Securities India Pvt. Ltd. (Upstox) | words=7483 | N1=1 N2=1 W=1 E=1 T=0 S1=1 R=1
+zerodha_aa_20261204_152859.html | Zerodha Broking Ltd. | words=1532 | N1=1 N2=1 W=1 E=1 T=1 S1=1 R=2
+zerodha_privacy_20261204_152859.html | Zerodha Broking Ltd. | words=3335 | N1=1 N2=1 W=1 E=1 T=1 S1=1 R=2

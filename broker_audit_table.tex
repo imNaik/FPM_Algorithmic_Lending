@@ -1,0 +1,135 @@
+﻿\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.6in,landscape]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage{threeparttablex}
+\usepackage{ragged2e}
+
+\begin{document}
+
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+
+\begin{ThreePartTable}
+\begin{TableNotes}
+\footnotesize
+\item \textit{Notes:} Public entity-level brokerage disclosures captured on 4 December 2026; non-brokerage subsidiary and affiliate policies are excluded. Zero synthetic data is used.
+\item[a] Binary indicators ($0$ = Absent/Unspecified; $1$ = Explicitly Stated): \textbf{N1} = Itemized data/purpose specificity (DPDP Sec.~5(1)(i)); \textbf{N2} = Data Principal rights and grievance officer disclosure (DPDP Sec.~5(1)(ii)--(iii)); \textbf{W} = Consent withdrawal mechanism/right (DPDP Sec.~6(4)); \textbf{E} = Post-purpose or withdrawal erasure commitment (DPDP Sec.~8(7)); \textbf{T} = Explicit numeric statutory retention period (SEBI Reg.~16 / PMLA); \textbf{S1} = Technical/organizational security safeguards (DPDP Sec.~8(5)).
+\item[b] Ordinal Retention-Specificity Scale (\textbf{R-Score}, 0--3): $0$ = Opaque/no retention duration; $1$ = Generic legal/business hedge without numeric clock; $2$ = Numeric statutory clock or bifurcated lifecycle split across fragmented sub-pages; $3$ = Unified notice distinguishing mandatory statutory audit records from ephemeral ancillary payloads (W + E + T unified).
+\item[c] Scores \textbf{3} when evaluating Zerodha's Account Aggregator Terms and Support FAQ jointly, and \textbf{1} if evaluating \texttt{zerodha.com/privacy-policy/} in isolation.
+\end{TableNotes}
+
+\scriptsize
+\begin{xltabular}{\textwidth}{
+  >{\RaggedRight\arraybackslash}p{0.17\textwidth}
+  >{\Centering\arraybackslash}p{0.10\textwidth}
+  >{\Centering\arraybackslash}p{0.06\textwidth}
+  >{\RaggedRight\arraybackslash}X
+  >{\RaggedRight\arraybackslash}p{0.27\textwidth}
+}
+\caption{Empirical Audit of Public Brokerage Privacy and Account Aggregator Disclosures (DPDP--SEBI Coexistence)}
+\label{tab:broker_privacy_audit} \\
+\toprule
+\textbf{Brokerage Entity \& Verified URLs} & \textbf{Scores}\tnote{a} & \textbf{R-Score}\tnote{b} & \textbf{Verbatim Excerpts from Public Disclosures} & \textbf{Coding Justification \& Statutory Mapping} \\
+\midrule
+\endfirsthead
+
+\caption[]{Empirical Audit of Public Brokerage Privacy and Account Aggregator Disclosures (Continued)} \\
+\toprule
+\textbf{Brokerage Entity \& Verified URLs} & \textbf{Scores}\tnote{a} & \textbf{R-Score}\tnote{b} & \textbf{Verbatim Excerpts from Public Disclosures} & \textbf{Coding Justification \& Statutory Mapping} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{5}{r}{\textit{Continued on next page}} \\
+\endfoot
+
+\bottomrule
+\insertTableNotes
+\endlastfoot
+
+\textbf{1. Zerodha Broking Ltd.}\newline
+\url{https://zerodha.com/privacy-policy/}\newline
+\url{https://zerodha.com/tos/account-aggregator/}\newline
+\url{https://support.zerodha.com/category/your-zerodha-account/your-profile/general-profile-questions/articles/delete-data-on-request}
+&
+N1: 1\newline
+N2: 1\newline
+W: 1\newline
+E: 1\newline
+T: 1\newline
+S1: 1
+&
+\textbf{2}\tnote{c}
+&
+\textit{Scope:} ``Zerodha shall at all times follow all such rules prescribed under the Information Technology Act, 2000, and rules \& procedural guidelines set by the Securities Exchange Board of India (``SEBI'')\ldots''\newline
+\textit{AA Purpose \& Erasure:} ``As an FIU, Zerodha may utilize your data, received from AAs with your explicit consent, for the following purposes: Verifying income details during account opening or segment activation processes, in compliance with regulatory requirements\ldots Zerodha will retain client data obtained through the AA framework only for the duration necessary to fulfil the purpose. Upon completion of the purpose or as per applicable law, data will be securely deleted, in accordance with applicable law.''\newline
+\textit{Withdrawal:} ``You, as a client, shall have the right\ldots to any time revoke any consent that has been provided to an FIU\ldots''\newline
+\textit{Retention Clock:} ``No, Zerodha cannot permanently delete your client data on request. SEBI regulations require brokers to maintain records of all client documents for at least 8 years. The documents and logs are stored for audit and review.''
+&
+Satisfies all six binary indicators across its entity-level brokerage disclosures: bounds AA F\&O income-verification payloads to purpose completion (DPDP Sec.~8(7)(a)) while citing SEBI's 8-year audit floor (SEBI Reg.~16 / DPDP Sec.~8(7) proviso). Coded \textbf{2} rather than \textbf{3} on R-Score because lifecycle separation is split across its AA Terms and Support FAQ rather than unified in the main Privacy Policy, which retains IT Act/SEBI framing without explicit Data Protection Board escalation language. \\
+\midrule
+
+\textbf{2. RKSV Securities India Pvt.\ Ltd.\ (Upstox)}\newline
+\url{https://upstox.com/terms-of-use-and-privacy-policy/}
+&
+N1: 1\newline
+N2: 1\newline
+W: 1\newline
+E: 1\newline
+T: 0\newline
+S1: 1
+&
+\textbf{1}
+&
+\textit{Rights \& Nomination:} ``These rights may include, but are not limited to, the rights to information, access, rectification, erasure, objection, restriction of processing, right to nominate and the right to file a complaint.''\newline
+\textit{Withdrawal \& Workflow:} ``If the processing of Personal Information is based on the user's consent, the user retains the right to withdraw this consent at any time\ldots Upstox will ensure that any further processing of Personal Information ceases immediately upon the withdrawal of consent, except where otherwise permitted or required by law\ldots User can exercise their rights by contacting Upstox at `privacy@rksv.in'. Your request will be processed within 30 business days\ldots''\newline
+\textit{Post-Retention Erasure:} ``Once the retention period expires, we will securely delete or anonymise the data in accordance with industry best practices, unless extended retention is necessary for legitimate business purposes or to fulfill legal obligations.''
+&
+Demonstrates the most explicit DPDP rights vocabulary (naming \textit{erasure}, \textit{right to nominate}, \textit{immediate cessation of processing} upon withdrawal, and a 30-business-day SLA under DPDP Secs.~5--6 and 8(7)). Coded \textbf{1} on R-Score because it relies on a generic legal/business retention hedge without specifying a numeric 5- or 8-year statutory clock ($\text{T}=0$) or distinguishing ephemeral AA payloads from core KYC/audit records. \\
+\midrule
+
+\textbf{3. Angel One Ltd.}\newline
+\url{https://www.angelone.in/privacypolicy}
+&
+N1: 1\newline
+N2: 0\newline
+W: 0\newline
+E: 0\newline
+T: 0\newline
+S1: 1
+&
+\textbf{0}
+&
+\textit{Collection \& Purpose:} ``Angel collects personally identifiable information while registering for Angel Account, Online Trading and Derivatives.''\newline
+\textit{Sharing \& Security:} ``Angel will preserve your personal information without selling or renting it to anyone. Only those people or companies will have access to the information who are authorized to do so. Angel will share your information only with your consent\ldots Your Angel Account Information is password-protected for your privacy and security.''\newline
+\textit{Edit \& Contact:} ``Angel provides the facility to edit your Account Information and preferences at any time\ldots You are invited to forward your queries and suggestions to feedback@angelbroking.com.''
+&
+Identifies derivatives registration ($\text{N1}=1$) and basic access/password controls ($\text{S1}=1$), but remains a concise pre-DPDP statement. In the customer-facing privacy notice, it omits a consent-withdrawal mechanism ($\text{W}=0$), post-purpose erasure commitment ($\text{E}=0$), numeric statutory retention duration ($\text{T}=0$), and DPO/grievance escalation framework ($\text{N2}=0$), yielding $\text{R-Score}=0$. (Corporate-secretarial preservation policies outside the customer privacy notice are excluded per unit-of-analysis rules.) \\
+\midrule
+
+\textbf{4. Geojit Financial Services Ltd.}\newline
+\url{https://www.geojit.com/termsandguidelines}
+&
+N1: 1\newline
+N2: 1\newline
+W: 1\newline
+E: 0\newline
+T: 0\newline
+S1: 1
+&
+\textbf{1}
+&
+\textit{Purpose \& Legal Necessity:} ``Geojit shall ensure that the personal information collected will be used only to the extent it is necessary to administer our services in the best possible manner and what is required under the various regulations of Indian Laws.''\newline
+\textit{Withdrawal Consequence:} ``In case you do not provide your information or consent for usage of personal information or later on withdraw your consent for usage of the personal information so collected, Geojit reserves the right to not provide the services or to withdraw the services for which, the said information was sought.''\newline
+\textit{Grievance Officer:} ``Jojy P Joy, Chief Information Security Officer (CISO), Email: iss@geojit.com\ldots''
+&
+Links processing necessity to Indian statutory regulations ($\text{N1}=1$), designates a named Privacy Grievance Officer ($\text{N2}=1$), and states service consequences of consent withdrawal ($\text{W}=1$). Because the retrieved public text omits a post-purpose erasure commitment ($\text{E}=0$) and cites ``various regulations of Indian Laws'' without a numeric SEBI/PMLA year clock ($\text{T}=0$), it is coded as a generic legal hedge ($\text{R-Score}=1$). \\
+
+\end{xltabular}
+\end{ThreePartTable}
+
+\end{document}
