@@ -3,7 +3,8 @@ Option 4 (Essay 3): Supervisory Equilibrium, DLG Cap & Kill-Switch Grid Analysis
 
 Deterministically evaluates RE and LSP net payoffs, kill-switch activation,
 and residual liability-cliff exposure across DLG caps, kill-switch thresholds,
-and normal vs. stressed governance regimes (zero synthetic data, zero RNG).
+and low-loss boundary, baseline M2, and stressed drift regimes
+(zero synthetic data, zero RNG draws).
 
 Output:
   - outputs/option4_killswitch_grid.csv
@@ -18,10 +19,11 @@ os.makedirs(OUT_DIR, exist_ok=True)
 
 def evaluate_killswitch_grid():
     """Compute deterministic RE/LSP equilibrium and kill-switch metrics across regimes."""
-    dlg_caps = [0.02, 0.05, 0.08]          # Contractual DLG / loss-sharing cap (5% aligns with RBI Digital Lending rules)
-    kill_thresholds = [0.025, 0.050, 0.100] # Governance risk index ceiling before kill-switch triggers
+    dlg_caps = [0.02, 0.05, 0.08]            # Contractual DLG / loss-sharing cap (5% aligns with RBI Digital Lending rules)
+    kill_thresholds = [0.025, 0.050, 0.100]  # Governance risk index ceiling before kill-switch triggers
     regimes = [
         # (regime_name, base_loss_rate, base_eo_gap, lsp_service_fee)
+        ("Low_Loss_Boundary", 0.0471, 0.0058, 0.0620),
         ("Baseline_M2", 0.0564, 0.0058, 0.0620),
         ("Stressed_Drift", 0.0850, 0.0320, 0.0620),
     ]
