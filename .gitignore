@@ -1,0 +1,19 @@
+﻿# Data & large local artifacts
+data/
+*.csv
+*.xlsx
+*.xls
+*.pdf
+*.png
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+
+# Python & environment artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
