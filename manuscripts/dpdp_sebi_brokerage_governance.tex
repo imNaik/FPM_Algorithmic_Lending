@@ -35,15 +35,16 @@ Indian securities intermediaries sit at an institutional intersection where data
 Each audited brokerage is evaluated across six binary indicators ($0$ = absent or unspecified; $1$ = explicitly stated): \textbf{N1} (itemized data and purpose specificity under DPDP Sec.~5(1)(i)), \textbf{N2} (Data Principal rights and grievance officer disclosure under DPDP Sec.~5(1)(ii)--(iii)), \textbf{W} (consent withdrawal right or mechanism under DPDP Sec.~6(4)), \textbf{E} (post-purpose or withdrawal erasure commitment under DPDP Sec.~8(7)), \textbf{T} (explicit numeric statutory retention period under SEBI Reg.~16 or PMLA \citep{sebi_record_keeping,pmla2002}), and \textbf{S1} (technical or organizational security safeguards under DPDP Sec.~8(5)). Retention clarity is additionally scored on an ordinal scale (\textbf{R-Score}, 0--3): $0$ = opaque or absent retention duration; $1$ = generic legal or business hedge without a numeric retention clock; $2$ = numeric statutory clock or bifurcated lifecycle split across sub-pages; and $3$ = unified notice distinguishing mandatory statutory audit records from ephemeral ancillary payloads.
 
 \begin{landscape}
-\setlength{\tabcolsep}{3.5pt}
+\begingroup
+\setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.2}
 \scriptsize
 \begin{xltabular}{\linewidth}{
-  >{\RaggedRight\arraybackslash}p{0.17\linewidth}
-  >{\Centering\arraybackslash}p{0.10\linewidth}
+  >{\RaggedRight\arraybackslash}p{0.16\linewidth}
+  >{\Centering\arraybackslash}p{0.09\linewidth}
   >{\Centering\arraybackslash}p{0.06\linewidth}
   >{\RaggedRight\arraybackslash}X
-  >{\RaggedRight\arraybackslash}p{0.27\linewidth}
+  >{\RaggedRight\arraybackslash}p{0.25\linewidth}
 }
 \caption{Empirical Audit of Public Brokerage Privacy and Account Aggregator Disclosures (DPDP--SEBI Coexistence)}
 \label{tab:broker_privacy_audit} \\
@@ -184,10 +185,34 @@ To align public disclosures and backend data lifecycles ahead of the 13~May~2027
   \item \textbf{Maintain Immutable, Auditable Lifecycle Logs:} Record consent artefacts, verification timestamps, access events, and deletion/retention actions in tamper-evident audit logs to support regulatory examinations and dispute resolution.
 \end{enumerate}
 
+\section*{Summary of N1--S1 Indicators and R-Score}
+\label{tab:n1_s1_rscore_summary}
+
+Table~\ref{tab:n1_s1_rscore_summary_tbl} summarizes the six audited governance indicators (N1, N2, W, E, T, S1; 0 = Absent/Unspecified, 1 = Explicitly Stated) and ordinal retention-specificity scale (R-Score, 0--3) across Zerodha, Upstox, Angel One, and Geojit from public entity-level snapshots captured on 4~December~2026.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of N1--S1 Governance Indicators and R-Score Across Audited Brokerages (4~December~2026)}
+\label{tab:n1_s1_rscore_summary_tbl}
+\begin{tabular}{lccccccc}
+\toprule
+Brokerage & N1 & N2 & W & E & T & S1 & R-Score (0--3) \\
+\midrule
+Zerodha \citep{zerodha_audit_2026} & 1 & 1 & 1 & 1 & 1 & 1 & 2\textsuperscript{\emph{a}} \\
+Upstox \citep{upstox_audit_2026} & 1 & 1 & 1 & 1 & 0 & 1 & 1 \\
+Angel One \citep{angelone_audit_2026} & 1 & 0 & 0 & 0 & 0 & 1 & 0 \\
+Geojit \citep{geojit_audit_2026} & 1 & 1 & 1 & 0 & 0 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\smallskip
+{\footnotesize \emph{Note.} Snapshot date: 4~December~2026; zero synthetic data. \textsuperscript{\emph{a}}Scored 2 across entity-level disclosures (3 jointly with Account Aggregator Terms and Support FAQ; 1 on privacy policy in isolation).}
+\end{table}
 \bibliographystyle{apalike}
 \bibliography{dpdp_sebi_brokerage_governance}
 
 \end{document}
+
+
 
 
 
