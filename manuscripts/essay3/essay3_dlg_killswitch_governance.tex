@@ -20,6 +20,17 @@
 When regulated financial institutions outsource credit scoring or portfolio surveillance to third-party Lending Service Providers (LSPs), statutory accountability and financial tail risk do not align automatically. Analyzing a deterministic two-stage principal--agent and circuit-breaker framework calibrated across three regimes (\texttt{Low\_Loss\_Boundary}, \texttt{Baseline\_M2}, and \texttt{Stressed\_Drift}), three loss-sharing caps ($\overline{\mathrm{DLG}} \in \{0.02, 0.05, 0.08\}$), and three kill-switch thresholds ($\kappa \in \{0.025, 0.050, 0.100\}$), we show how contractual Default Loss Guarantee (DLG) caps interact with pre-committed kill-switches under the Reserve Bank of India's digital lending and model risk management rules and the European Union Artificial Intelligence Act.
 \end{abstract}
 
+\section*{Plain-Language Summary for All Readers}
+When a bank or NBFC (a \textbf{Regulated Entity}, or \textbf{RE}) partners with a technology or lending service firm (a \textbf{Lending Service Provider}, or \textbf{LSP}) to score loans or monitor borrowers, financial risk and regulatory responsibility do not line up automatically. Loss-sharing caps limit how much credit loss a partner absorbs, while model-risk and AI governance rules still hold the lender accountable when models drift or become unfair.
+
+This study asks a practical question: \textbf{How can a lender pair a loss-sharing cap ($\overline{\mathrm{DLG}}$) with an automatic ``kill-switch'' ($\kappa$) that curbs automated model decisions when early warning risk crosses a set limit?} In calm or baseline conditions (\texttt{Low\_Loss\_Boundary} and \texttt{Baseline\_M2}), normal lending continues without unnecessary disruption. When default and fairness drift rise together (\texttt{Stressed\_Drift}), a well-set kill-switch steps in earlier to reduce spillover losses onto the lender without triggering constant false alarms.
+
+\begin{description}
+    \item[Governance Risk Score (\texttt{Gov\_Risk\_Score}):] A combined health index blending fairness/audit gap and baseline loan loss.
+    \item[Kill-Switch Threshold ($\kappa$):] The trigger ceiling on that risk index; reaching $\kappa$ activates the circuit breaker to curb automated model routing.
+    \item[RE Cliff Exposure:] Loan losses that spill onto the lender once the partner's loss-sharing cap is exceeded.
+\end{description}
+
 \section{Institutional and Regulatory Motivation}
 When a Regulated Entity (RE)---such as a commercial bank or non-banking financial company (NBFC)---outsources credit origination, underwriting analytics, or portfolio surveillance to a Lending Service Provider (LSP), legal accountability and financial risk exposure do not align automatically. Under the Reserve Bank of India's (RBI) digital lending framework, Default Loss Guarantees (DLGs) are capped at 5\% of the loan portfolio with a 120-day invocation window and cannot be treated as regulatory capital relief, while the RE retains statutory responsibility to borrowers and supervisors. Similarly, under the RBI's \emph{Guidance on Regulatory Principles for Model Risk Management, 2026} and the European Union \emph{Artificial Intelligence Act} (Annex III high-risk credit systems), outsourcing scoring or monitoring models does not extinguish model-risk accountability; institutions must maintain independent validation, ongoing drift and fairness surveillance, human-in-command oversight, and pre-defined suspension or kill-switch protocols when risk thresholds are breached.
 
