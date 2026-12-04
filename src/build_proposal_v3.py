@@ -1,4 +1,10 @@
-﻿import os
+﻿"""
+FPM Research Proposal PDF Builder (v3.0).
+
+Assembles the doctoral research proposal PDF for "Game-Theoretic Mechanism
+Design for Algorithmic Lending Governance" from project tables and figures.
+"""
+import os
 import pandas as pd
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
@@ -420,5 +426,6 @@ def build_pdf():
 
 if __name__ == "__main__":
     build_pdf()
+
 
 

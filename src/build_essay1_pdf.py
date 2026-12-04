@@ -1,4 +1,15 @@
-﻿import os
+﻿"""
+Essay 1 PDF Builder (ReportLab).
+
+Compiles the typeset working paper PDF for Essay 1 (Strategy-Proof Causal
+Origination and Privacy-Preserving Fairness Auditing in Algorithmic Lending)
+using outputs from module1_pipeline.py, dpdp_sensitivity_analysis.py, and
+generate_essay1_extras.py.
+
+Output:
+  - manuscripts/essay1/essay1_causal_origination_dpdp.pdf
+"""
+import os
 import pandas as pd
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
@@ -338,3 +349,4 @@ def build_pdf():
 
 if __name__ == "__main__":
     build_pdf()
+

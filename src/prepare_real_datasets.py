@@ -1,4 +1,10 @@
-﻿import os
+﻿"""
+Dataset Preparation Script for Real Credit Panels.
+
+Processes raw relational Home Credit files and Fannie Mae longitudinal mortgage
+records into analysis-ready CSVs under data/processed/ (no synthetic fallback).
+"""
+import os
 import glob
 import warnings
 import numpy as np
@@ -184,3 +190,4 @@ if __name__ == "__main__":
     fm_ok = prepare_fannie_mae()
     if not hc_ok and not fm_ok:
         print("\n[INFO] Drop your Kaggle Home Credit CSVs into data\\raw\\ and Fannie Mae files into data\\raw\\fannie_mae\\, then re-run this script.")
+

@@ -1,4 +1,14 @@
-﻿import os
+﻿"""
+Essay 2 PDF Builder (ReportLab).
+
+Compiles the typeset working paper PDF for Essay 2 (Dynamic Contracting and
+Conformal Human-in-the-Loop Gating in Longitudinal Algorithmic Loan Servicing)
+using outputs from module2_fannie_mae_pipeline.py and generate_thesis_charts.py.
+
+Output:
+  - manuscripts/essay2/essay2_fannie_mae_conformal.pdf
+"""
+import os
 import pandas as pd
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
@@ -152,4 +162,5 @@ def build_essay2_pdf():
 
 if __name__ == "__main__":
     build_essay2_pdf()
+
 

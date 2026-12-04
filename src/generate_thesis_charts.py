@@ -1,4 +1,14 @@
-﻿import os
+﻿"""
+Thesis Figure Generator.
+
+Builds publication-resolution figures summarizing origination (Module 1 / Essay 1)
+and longitudinal servicing (Module 2 / Essay 2) results from exported CSVs.
+
+Outputs:
+  - outputs/fig1_module1_origination.png
+  - outputs/fig2_module2_monitoring.png
+"""
+import os
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -60,3 +70,4 @@ plt.close()
 
 print(f"[SAVED] {fig1_path}")
 print(f"[SAVED] {fig2_path}")
+
