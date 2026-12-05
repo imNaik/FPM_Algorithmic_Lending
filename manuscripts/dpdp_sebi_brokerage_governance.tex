@@ -1,4 +1,4 @@
-﻿\documentclass[11pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -36,15 +36,15 @@ Each audited brokerage is evaluated across six binary indicators ($0$ = absent o
 
 \begin{landscape}
 \begingroup
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{1.5pt}
 \renewcommand{\arraystretch}{1.2}
 \scriptsize
 \begin{xltabular}{\linewidth}{
-  >{\RaggedRight\arraybackslash}p{0.16\linewidth}
+  >{\RaggedRight\arraybackslash}p{0.15\linewidth}
   >{\Centering\arraybackslash}p{0.09\linewidth}
   >{\Centering\arraybackslash}p{0.06\linewidth}
   >{\RaggedRight\arraybackslash}X
-  >{\RaggedRight\arraybackslash}p{0.25\linewidth}
+  >{\RaggedRight\arraybackslash}p{0.22\linewidth}
 }
 \caption{Empirical Audit of Public Brokerage Privacy and Account Aggregator Disclosures (DPDP--SEBI Coexistence)}
 \label{tab:broker_privacy_audit} \\
@@ -151,6 +151,7 @@ Links processing necessity to Indian statutory regulations ($\text{N1}=1$), desi
 \midrule
 
 \end{xltabular}
+\endgroup
 \end{landscape}
 
 \subsection{Empirical Findings from the Four-Brokerage Disclosure Audit}
@@ -194,7 +195,9 @@ Table~\ref{tab:n1_s1_rscore_summary_tbl} summarizes the six audited governance i
 \centering
 \caption{Summary of N1--S1 Governance Indicators and R-Score Across Audited Brokerages (4~December~2026)}
 \label{tab:n1_s1_rscore_summary_tbl}
-\begin{tabular}{lccccccc}
+\begingroup
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{l *{6}{>{\centering\arraybackslash}X} >{\centering\arraybackslash}p{1.55cm}}
 \toprule
 Brokerage & N1 & N2 & W & E & T & S1 & R-Score (0--3) \\
 \midrule
@@ -203,7 +206,8 @@ Upstox \citep{upstox_audit_2026} & 1 & 1 & 1 & 1 & 0 & 1 & 1 \\
 Angel One \citep{angelone_audit_2026} & 1 & 0 & 0 & 0 & 0 & 1 & 0 \\
 Geojit \citep{geojit_audit_2026} & 1 & 1 & 1 & 0 & 0 & 1 & 1 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
+\endgroup
 \smallskip
 {\footnotesize \emph{Note.} Snapshot date: 4~December~2026; zero synthetic data. \textsuperscript{\emph{a}}Scored 2 across entity-level disclosures (3 jointly with Account Aggregator Terms and Support FAQ; 1 on privacy policy in isolation).}
 \end{table}
