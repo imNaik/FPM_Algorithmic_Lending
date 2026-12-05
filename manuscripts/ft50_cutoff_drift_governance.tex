@@ -6,6 +6,8 @@
 \usepackage{longtable}
 \usepackage[hidelinks]{hyperref}
 
+
+\newtheorem{definition}{Definition}
 \newtheorem{proposition}{Proposition}
 
 \title{Cutoff Drift, Regime Shifts, and Governance Trade-Offs in Credit Underwriting}
@@ -50,6 +52,16 @@ Second, on the algorithmic governance side, statutory rules increasingly treat c
 
 \section{The Economic Mechanism: Thresholds, Regimes, and Trade-Offs}
 \label{sec:ft50_mechanism}
+
+\begin{definition}[Credit and Prudential Regime State]
+\label{def:regime_state}
+At period $t$, let $\omega_t \in \Omega$ denote the observable macroprudential and credit-supply regime state (capturing regulatory risk-weight and structural-break regimes alongside credit-survey supply trajectories), with $\omega_{t-1} \neq \omega_t$ indicating a regime transition.
+\end{definition}
+
+\begin{definition}[Governance Mechanism]
+\label{def:governance_mech}
+A regime-contingent underwriting governance mechanism is a tuple $\mathcal{M} = \langle \tau^*(\omega_t), \mathcal{H}(\omega_t, \Delta_{\text{fair}}), \mathcal{A}_t \rangle$, where $\tau^*(\omega_t) \in [\underline{\tau}, \overline{\tau}]$ selects the admissible classification cutoff in regime $\omega_t$, $\mathcal{H}(\omega_t, \Delta_{\text{fair}})$ specifies human-review routing, and $\mathcal{A}_t$ records regime states, chosen cutoffs, and oversight actions for verification.
+\end{definition}
 
 A credit lender operating in regime $\omega_t$ chooses an approval threshold $\tau_t$ (approving applicants at or above $\tau_t$), oversight intensity, and logging discipline to maximize expected net underwriting return $\Pi(\tau_t, \omega_t)$ subject to risk, accuracy, and fairness constraints $\Delta_{\text{fair}}(\tau_t; \omega_t) \le \bar{\Delta}(\omega_t)$.
 
