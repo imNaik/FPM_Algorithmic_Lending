@@ -1,155 +1,195 @@
-\documentclass[11pt,a4paper]{article}
+﻿\documentclass[12pt,a4paper]{article}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=0.75in]{geometry}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{tabularx}
 \usepackage{xltabular}
-\usepackage{array}
-\usepackage{xurl}
-\usepackage{ragged2e}
+\usepackage{threeparttable}
 \usepackage{pdflscape}
-\usepackage{parskip}
-\usepackage{microtype}
-\usepackage[authoryear,round]{natbib}
+\usepackage{array}
+\usepackage{natbib}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 
-\title{DPDP--SEBI Coexistence and Data-Lifecycle Governance in Indian Securities Intermediation}
-\author{Manjunath Naik}
-\date{4 December 2026}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\title{\textbf{DPDP--SEBI Coexistence and Data-Lifecycle Governance in Indian Securities Intermediation: Evidence from Brokerage Privacy Disclosures}}
+
+\author{Manjunath Naik\\
+\small Fellow Programme in Management (FPM), ISBR Business School, Bengaluru, India}
+
+\date{December 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Ahead of the 13~May~2027 substantive commencement of Data Fiduciary obligations under India's Digital Personal Data Protection (DPDP) Act, 2023 \citep{dpdp2023}, retail brokerages operating as Financial Information Users (FIUs) in Account Aggregator (AA) workflows and Futures and Options (F\&O) onboarding must reconcile purpose-bounded data minimization with statutory record-keeping mandates under the Securities and Exchange Board of India (SEBI) \citep{sebi_record_keeping} and the Prevention of Money Laundering Act (PMLA) \citep{pmla2002}. Evaluating live entity-level public disclosures captured on 4~December~2026 across four Indian brokerages---Zerodha Broking Ltd., RKSV Securities India Pvt.\ Ltd.\ (Upstox), Angel One Ltd., and Geojit Financial Services Ltd.---using six binary governance indicators and an ordinal retention-specificity scale (\textsc{R-Score}, 0--3) with zero synthetic data, we document pronounced variation between fragmented notice architectures and explicit lifecycle rules, and derive four operational governance controls for brokerage data lifecycles.
+Ahead of the 13~May~2027 substantive commencement of Data Fiduciary obligations under India's Digital Personal Data Protection (DPDP) Act, 2023 \citep{dpdp2023}---following staged commencement milestones on 13~November~2025 and 13~November~2026---retail stock brokerages acting as Financial Information Users (FIUs) in Account Aggregator (AA) workflows and Futures and Options (F\&O) onboarding face a structural tension between purpose-bounded data minimization and multi-year statutory preservation. Whereas DPDP duties mandate itemized notice, consent withdrawal, security safeguards, and post-purpose erasure (subject to statutory exemptions), securities and anti-money-laundering regimes under the Securities and Exchange Board of India (SEBI) \citep{sebi_record_keeping}, the Prevention of Money Laundering Act (PMLA), 2002 \citep{pmla2002}, and legacy baselines under the Information Technology Act, 2000 \citep{ita2000} require verifiable audit trails, Know Your Customer (KYC) and Know Your Client / Central KYC Registry (KRA and CKYCRR) records, and multi-year books retention. Evaluating live entity-level public disclosures captured on 4~December~2026 across Zerodha Broking Ltd., RKSV Securities India Pvt.\ Ltd.\ (Upstox), Angel One Ltd., and Geojit Financial Services Ltd.\ using six binary indicators (\textbf{N1}, \textbf{N2}, \textbf{W}, \textbf{E}, \textbf{T}, \textbf{S1}) and an ordinal retention-specificity scale (\textsc{R-Score}, 0--3) with zero synthetic data, we document widespread notice fragmentation across primary privacy notices, AA terms, and support pages, and specify a tiered data-lifecycle architecture separating ephemeral verification payloads from mandatory statutory archives.
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} Digital Personal Data Protection Act 2023; SEBI Record-Keeping; PMLA 2002; Securities Intermediation; Account Aggregator; Data-Lifecycle Governance; Compliance Costs
 \end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Digital onboarding in Indian retail securities markets increasingly relies on automated income and financial-asset verification---most notably when retail clients activate Futures and Options (F\&O) trading segments or link bank statements through the Account Aggregator (AA) ecosystem. In these workflows, a stock brokerage acts simultaneously as a regulated securities intermediary subject to market-integrity, Know Your Customer (KYC), and anti-money-laundering preservation rules, and as a Data Fiduciary (and Financial Information User, FIU) subject to India's Digital Personal Data Protection (DPDP) Act, 2023 \citep{dpdp2023}.
+
+This dual regulatory posture creates an operational lifecycle conflict. Under the DPDP Act, 2023---whose substantive Data Fiduciary obligations, Data Principal rights, security duties, and penalty provisions take full effect on 13~May~2027 following the 13~November~2025 notification of the DPDP Rules, 2025 and the 13~November~2026 Consent Manager phase \citep{dpdp2023}---personal data must be processed under itemized notice (Section~5), support straightforward consent withdrawal (Section~6(4)), maintain reasonable security safeguards (Section~8(5)), and be erased once the specified purpose is no longer served or consent is withdrawn, unless retention is necessary for compliance with any law in force (Section~8(7)). Conversely, SEBI stock-broker regulations \citep{sebi_record_keeping} mandate multi-year preservation of books of account, client records, and audit trails (including eight-year minimum retention benchmarks), while the Prevention of Money Laundering Act (PMLA), 2002 \citep{pmla2002} requires sustained retention of client identity and transaction verification records across Know Your Client Registry (KRA) and Central KYC Registry (CKYCRR) channels.
+
+Rather than treating statutory retention exemptions as a blanket justification to retain all onboarding and financial-verification data indefinitely, compliant governance requires distinguishing ephemeral verification payloads from legally mandated books and KYC archives. To assess how market participants currently communicate these boundaries to retail investors, this study addresses four research questions:
+\begin{enumerate}
+  \item[\textbf{RQ1:}] How do statutory obligations under the DPDP Act, 2023, SEBI record-keeping regulations, PMLA, 2002, and the Information Technology Act, 2000 interact across retail brokerage onboarding, AA income verification, and KRA/CKYCRR workflows?
+  \item[\textbf{RQ2:}] To what extent do public privacy and onboarding disclosures of major Indian retail brokerages explicitly specify purpose notices, grievance mechanisms, consent withdrawal, post-purpose erasure, statutory retention clocks, and security safeguards ahead of the 13~May~2027 DPDP milestone?
+  \item[\textbf{RQ3:}] How does disclosure fragmentation across primary privacy policies, AA terms, and support documentation distort Data Principals' understanding of retention versus erasure boundaries?
+  \item[\textbf{RQ4:}] What technical and organizational lifecycle controls minimize compliance costs while satisfying both DPDP minimization/erasure duties and SEBI/PMLA preservation mandates?
+\end{enumerate}
+
+\section{Statutory Coexistence and Compliance-Cost Framework}
+\label{sec:statutory_framework}
+
+\subsection{Regulatory Architecture Across Four Overlapping Regimes}
+\label{subsec:regulatory_architecture}
+
+Indian retail brokerages operate across four intersecting legal regimes governing personal and financial data:
+
+\begin{enumerate}
+  \item \textbf{Digital Personal Data Protection Act, 2023 \citep{dpdp2023}:} Establishes consent- and notice-driven governance for digital personal data. Following the 13~November~2025 establishment of the Data Protection Board of India and publication of the DPDP Rules, 2025, and the 13~November~2026 commencement of Consent Manager registration, core Data Fiduciary duties bind on 13~May~2027. Sections~5, 6(4), 8(5), and 8(7) govern itemized notice, withdrawal, security safeguards, and purpose-completion erasure, while Section~8(7) and Section~17 carve out retention and processing required under other laws in force.
+  \item \textbf{SEBI Record-Keeping and Market Supervision \citep{sebi_record_keeping}:} Requires registered stock brokers to maintain accurate books of account, client agreements, order/trade logs, and risk/eligibility audit trails for prescribed multi-year windows (including eight-year preservation benchmarks under stock-broker regulations) to support regulatory inspection and investor dispute resolution.
+  \item \textbf{Prevention of Money Laundering Act, 2002 \citep{pmla2002}:} Mandates customer due diligence, beneficial-ownership verification, KRA/CKYCRR synchronization, and multi-year retention of identity and transaction audit records after account closure or transaction completion.
+  \item \textbf{Information Technology Act, 2000 \citep{ita2000}:} Provided the historical electronic-record and reasonable-security baseline (including Section~43A and the 2011 Sensitive Personal Data or Information Rules) referenced in legacy brokerage privacy policies prior to full DPDP transition.
+\end{enumerate}
+
+Table~\ref{tab:statutory_mapping} summarizes how these four regimes divide data governance responsibilities across brokerage onboarding, AA verification, and archival retention.
+
+\begin{table}[htbp]
+\centering
+\caption{Statutory Coexistence Matrix Across Indian Securities Intermediation Workflows}
+\label{tab:statutory_mapping}
+\begin{threeparttable}
+\begin{tabularx}{\textwidth}{L{2.7cm} L{3.3cm} L{3.8cm} X}
+\toprule
+\textbf{Statute / Regime} & \textbf{Core Data Scope} & \textbf{Retention / Erasure Rule} & \textbf{Operational Implication for Brokerages} \\
+\midrule
+DPDP Act, 2023 \citep{dpdp2023} & Digital personal data of retail clients (Data Principals) & Erase upon purpose completion or consent withdrawal unless required by law (Sec.~8(7)); binding 13~May~2027 & Requires granular consent/notice, withdrawal propagation, and purging of non-exempt FIU/AA payloads. \\
+SEBI Record-Keeping \citep{sebi_record_keeping} & Books of account, trade/order logs, F\&O eligibility audit trails & Multi-year mandatory preservation (eight-year benchmark under stock-broker rules) & Overrides DPDP erasure for core brokerage books and compliance audit evidence; requires tagged statutory holds. \\
+PMLA, 2002 \citep{pmla2002} & KYC identity records, KRA/CKYCRR filings, AML audit trails & Statutory multi-year retention post-relationship / transaction & Prevents premature deletion of KYC/AML records upon account closure; demands segregated KYC vaults. \\
+IT Act, 2000 \citep{ita2000} & Electronic records and legacy sensitive personal data & Legacy reasonable security practices baseline & Still cited in older brokerage notices; must be updated to DPDP itemized notice, rights, and breach standards. \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Note.} Statutory mapping reflects Indian legal provisions in force and notified commencement schedules as of 4~December~2026.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Compliance-Cost Structure and Lifecycle Segregation}
+\label{subsec:compliance_cost_model}
+
+From an institutional economics perspective, compliance with overlapping privacy and financial-record regimes involves both fixed architectural investments and recurring per-client lifecycle costs. Let total compliance expenditure $C_{\text{total}}$ for a brokerage serving $N$ active and historical retail accounts be decomposed as:
+\begin{equation}
+C_{\text{total}} = F_{\text{consent}} + F_{\text{vault}} + N \left( c_{\text{ingest}} + \alpha c_{\text{purge}} + (1-\alpha) c_{\text{archive}} \right) + \mathbb{E}[L_{\text{penalty}}],
+\label{eq:compliance_cost}
+\end{equation}
+where $F_{\text{consent}}$ denotes fixed engineering and legal costs for itemized notice versioning, timestamped consent logs, and grievance workflows; $F_{\text{vault}}$ denotes fixed infrastructure for separating immutable statutory archives from mutable operational stores; $c_{\text{ingest}}$ is per-client onboarding/AA verification cost; $\alpha \in [0,1]$ is the share of collected data elements classified as non-exempt ephemeral payloads subject to automated post-purpose erasure cost $c_{\text{purge}}$; $(1-\alpha)$ is the share subject to multi-year statutory retention cost $c_{\text{archive}}$; and $\mathbb{E}[L_{\text{penalty}}]$ captures expected regulatory sanctions (up to \textsc{INR}~250~crore under the DPDP Act for security failures and \textsc{INR}~200~crore for breach-notification or children's-data violations, alongside SEBI/PMLA enforcement exposure).
+
+When a brokerage fails to separate ephemeral AA/income payloads ($\alpha$) from mandatory SEBI/PMLA records ($1-\alpha$)---or communicates fragmented retention rules across disconnected web pages---it incurs higher archival storage and breach-surface risk while failing to provide verifiable post-purpose deletion.
 
 \section{Empirical Disclosure Audit and Data-Lifecycle Governance}
 \label{sec:broker_dpdp_sebi_governance}
 
-Indian securities intermediaries sit at an institutional intersection where data-protection duties under the Digital Personal Data Protection (DPDP) Act, 2023 \citep{dpdp2023} (with substantive obligations commencing 13~May~2027) coexist with mandatory record-retention and audit rules under Securities and Exchange Board of India (SEBI) regulations and the Prevention of Money Laundering Act (PMLA). When brokerages act as Financial Information Users (FIUs) to verify income for Futures and Options (F\&O) or account onboarding, they handle sensitive financial payloads while remaining subject to multi-year statutory preservation requirements.
+\subsection{Sample Selection, Snapshot Protocol, and Coding Rubric}
+\label{subsec:audit_methodology}
 
-Each audited brokerage is evaluated across six binary indicators ($0$ = absent or unspecified; $1$ = explicitly stated): \textbf{N1} (itemized data and purpose specificity under DPDP Sec.~5(1)(i)), \textbf{N2} (Data Principal rights and grievance officer disclosure under DPDP Sec.~5(1)(ii)--(iii)), \textbf{W} (consent withdrawal right or mechanism under DPDP Sec.~6(4)), \textbf{E} (post-purpose or withdrawal erasure commitment under DPDP Sec.~8(7)), \textbf{T} (explicit numeric statutory retention period under SEBI Reg.~16 or PMLA \citep{sebi_record_keeping,pmla2002}), and \textbf{S1} (technical or organizational security safeguards under DPDP Sec.~8(5)). Retention clarity is additionally scored on an ordinal scale (\textbf{R-Score}, 0--3): $0$ = opaque or absent retention duration; $1$ = generic legal or business hedge without a numeric retention clock; $2$ = numeric statutory clock or bifurcated lifecycle split across sub-pages; and $3$ = unified notice distinguishing mandatory statutory audit records from ephemeral ancillary payloads.
+To evaluate empirical readiness ahead of the 13~May~2027 substantive DPDP compliance horizon, we conducted a structured audit of live public entity-level disclosures captured on 4~December~2026 across four major Indian retail stock brokerages: Zerodha Broking Ltd.\ \citep{zerodha_audit_2026}, RKSV Securities India Pvt.\ Ltd.\ (Upstox) \citep{upstox_audit_2026}, Angel One Ltd.\ \citep{angelone_audit_2026}, and Geojit Financial Services Ltd.\ \citep{geojit_audit_2026}. These four intermediaries represent distinct retail brokerage operating models---high-volume discount digital-native platforms (Zerodha, Upstox, Angel One) and an established full-service bank-and-branch-linked brokerage (Geojit)---all subject to identical SEBI, PMLA, and DPDP statutory obligations. Every observation is derived directly from archived public HTML/text snapshots dated 4~December~2026 with zero synthetic data.
+
+Each entity's disclosure set is coded across six binary governance indicators ($0 = \text{Absent/Unspecified}$, $1 = \text{Explicitly Stated}$):
+\begin{itemize}
+  \item \textbf{N1 (Purpose and Service Notice):} Explicit identification of personal/financial data collected and processing purposes across brokerage or derivatives onboarding.
+  \item \textbf{N2 (Grievance and Data Principal Rights Notice):} Explicit statement of Data Principal rights (access, correction, erasure, nomination) and designated privacy grievance/officer contact channels.
+  \item \textbf{W (Consent Withdrawal Mechanics and Effects):} Explicit disclosure of how consent may be withdrawn and the resulting service or onboarding consequences.
+  \item \textbf{E (Post-Purpose or Request-Based Erasure):} Explicit commitment to erase or anonymize personal data upon purpose completion, withdrawal, or expiry of retention needs.
+  \item \textbf{T (Explicit Retention Clock or Statutory Timeline):} Statement of a concrete numeric retention period (e.g., eight-year SEBI preservation) rather than open-ended business-need language.
+  \item \textbf{S1 (Security Safeguards):} Explicit disclosure of technical or organizational security controls protecting client records.
+\end{itemize}
+
+In addition, each brokerage is assigned an ordinal retention-specificity score (\textsc{R-Score}, $0$--$3$):
+\begin{itemize}
+  \item \textbf{0 (Opaque / Unspecified):} No explicit post-purpose erasure commitment and no numeric retention period stated in audited customer notices.
+  \item \textbf{1 (Generic / Statutory Proviso Only):} Mentions erasure or statutory compliance in general terms but ties retention to open-ended business or legal necessity without a numeric clock.
+  \item \textbf{2 (Entity-Level Multi-Document Specificity):} States a concrete statutory retention period (such as eight years under SEBI rules) and explicit post-purpose deletion across entity disclosures, though dispersed across primary privacy notices, AA terms, and support pages rather than consolidated in one primary notice.
+  \item \textbf{3 (Unified Lifecycle Schedule):} Consolidates numeric statutory retention clocks, explicit post-purpose AA erasure rules, and clear separation between mandatory regulatory archives and ephemeral payloads within a single primary notice.
+\end{itemize}
+
+\emph{Scope Boundary:} Public web snapshots observe formal external disclosures and surface fragmentation; they do not inspect internal database schemas, backend deletion jobs, or authenticated in-app consent screens.
 
 \begin{landscape}
 \begingroup
-\setlength{\tabcolsep}{1pt}
-\renewcommand{\arraystretch}{1.2}
-\scriptsize
-\begin{xltabular}{\linewidth}{
-  >{\RaggedRight\arraybackslash}p{0.14\linewidth}
-  >{\Centering\arraybackslash}p{0.09\linewidth}
-  >{\Centering\arraybackslash}p{0.06\linewidth}
-  >{\RaggedRight\arraybackslash}X
-  >{\RaggedRight\arraybackslash}p{0.19\linewidth}
-}
-\caption{Empirical Audit of Public Brokerage Privacy and Account Aggregator Disclosures (DPDP--SEBI Coexistence)}
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\begin{xltabular}{\linewidth}{L{0.12\linewidth} L{0.18\linewidth} L{0.18\linewidth} L{0.17\linewidth} L{0.15\linewidth} X}
+\caption{Entity-Level Audit of Public Privacy and Data-Lifecycle Disclosures Across Indian Retail Brokerages (4~December~2026)}
 \label{tab:broker_privacy_audit} \\
 \toprule
-\textbf{Brokerage Entity \& Verified URLs} & \textbf{Scores}\textsuperscript{a} & \textbf{R-Score}\textsuperscript{b} & \textbf{Verbatim Excerpts from Public Disclosures} & \textbf{Coding Justification \& Statutory Mapping} \\
+\textbf{Brokerage} & \textbf{Audited Public Sources (4~Dec~2026)} & \textbf{Statutory Anchors Cited} & \textbf{Notice, Rights \& Withdrawal (N1, N2, W)} & \textbf{Erasure \& Retention Specificity (E, T, R-Score)} & \textbf{Governance Assessment \& Fragmentation Pattern} \\
 \midrule
 \endfirsthead
 
-\caption[]{Empirical Audit of Public Brokerage Privacy and Account Aggregator Disclosures (Continued)} \\
+\multicolumn{6}{l}{\footnotesize\emph{Table~\ref{tab:broker_privacy_audit} continued from previous page}} \\
 \toprule
-\textbf{Brokerage Entity \& Verified URLs} & \textbf{Scores}\textsuperscript{a} & \textbf{R-Score}\textsuperscript{b} & \textbf{Verbatim Excerpts from Public Disclosures} & \textbf{Coding Justification \& Statutory Mapping} \\
+\textbf{Brokerage} & \textbf{Audited Public Sources (4~Dec~2026)} & \textbf{Statutory Anchors Cited} & \textbf{Notice, Rights \& Withdrawal (N1, N2, W)} & \textbf{Erasure \& Retention Specificity (E, T, R-Score)} & \textbf{Governance Assessment \& Fragmentation Pattern} \\
 \midrule
 \endhead
 
 \midrule
-\multicolumn{5}{r}{\textit{Continued on next page}} \\
+\multicolumn{6}{r}{\footnotesize\emph{Continued on next page}} \\
 \endfoot
 
 \bottomrule
-\multicolumn{5}{p{\linewidth}}{\footnotesize\RaggedRight
-\textbf{Notes:} Public entity-level brokerage disclosures captured on 4~December~2026; non-brokerage subsidiary and affiliate policies are excluded. Zero synthetic data is used.\newline
-\textsuperscript{a} Binary indicators ($0$ = absent/unspecified; $1$ = explicitly stated): \textbf{N1} = itemized data/purpose specificity (DPDP Sec.~5(1)(i)); \textbf{N2} = Data Principal rights and grievance officer disclosure (DPDP Sec.~5(1)(ii)--(iii)); \textbf{W} = consent withdrawal mechanism/right (DPDP Sec.~6(4)); \textbf{E} = post-purpose or withdrawal erasure commitment (DPDP Sec.~8(7)); \textbf{T} = explicit numeric statutory retention period (SEBI Reg.~16 / PMLA); \textbf{S1} = technical/organizational security safeguards (DPDP Sec.~8(5)).\newline
-\textsuperscript{b} Ordinal retention-specificity scale (\textbf{R-Score}, 0--3): $0$ = opaque/no retention duration; $1$ = generic legal/business hedge without numeric clock; $2$ = numeric statutory clock or bifurcated lifecycle split across sub-pages; $3$ = unified notice distinguishing mandatory statutory audit records from ephemeral ancillary payloads.\newline
-\textsuperscript{c} Coded \textbf{3} when evaluating Zerodha's Account Aggregator Terms and Support FAQ jointly, and \textbf{1} when evaluating \texttt{zerodha.com/privacy-policy/} in isolation.} \\
+\multicolumn{6}{p{0.98\linewidth}}{\footnotesize \emph{Note.} All observations come from live public web disclosures captured on 4~December~2026 (zero synthetic data). Binary indicators equal $1$ if explicitly stated and $0$ if absent or unspecified. \textsc{R-Score} ranges from $0$ (unspecified) to $3$ (unified primary notice with numeric retention clock and explicit statutory-hold vs.\ erasure boundary).}
 \endlastfoot
 
-\textbf{1. Zerodha Broking Ltd.}\newline
-\url{https://zerodha.com/privacy-policy/}\newline
-\url{https://zerodha.com/tos/account-aggregator/}\newline
-\url{https://support.zerodha.com/category/your-zerodha-account/your-profile/general-profile-questions/articles/delete-data-on-request}
-&
-N1: 1\newline
-N2: 1\newline
-W: 1\newline
-E: 1\newline
-T: 1\newline
-S1: 1
-&
-\textbf{2}\textsuperscript{c}
-&
-\textit{Scope:} ``Zerodha shall at all times follow all such rules prescribed under the Information Technology Act, 2000, and rules \& procedural guidelines set by the Securities Exchange Board of India (``SEBI'')\ldots''\newline
-\textit{AA Purpose \& Erasure:} ``As an FIU, Zerodha may utilize your data, received from AAs with your explicit consent, for the following purposes: Verifying income details during account opening or segment activation processes, in compliance with regulatory requirements\ldots Zerodha will retain client data obtained through the AA framework only for the duration necessary to fulfil the purpose. Upon completion of the purpose or as per applicable law, data will be securely deleted, in accordance with applicable law.''\newline
-\textit{Withdrawal:} ``You, as a client, shall have the right\ldots to any time revoke any consent that has been provided to an FIU\ldots''\newline
-\textit{Retention Clock:} ``No, Zerodha cannot permanently delete your client data on request. SEBI regulations require brokers to maintain records of all client documents for at least 8 years. The documents and logs are stored for audit and review.''
-&
-Satisfies all six binary indicators across its entity-level brokerage disclosures: bounds AA F\&O income-verification payloads to purpose completion (DPDP Sec.~8(7)(a)) while citing SEBI's 8-year audit floor (SEBI Reg.~16 / DPDP Sec.~8(7) proviso). Coded \textbf{2} rather than \textbf{3} on R-Score because lifecycle separation is split across its AA Terms and Support FAQ rather than unified in the main Privacy Policy, which retains IT Act/SEBI framing without explicit Data Protection Board escalation language. \\
-\midrule
+Zerodha Broking Ltd.\ \citep{zerodha_audit_2026} &
+Primary Privacy Policy; Account Aggregator (AA) Terms; Support FAQ on data retention &
+IT Act, 2000; SEBI regulations; DPDP-aligned AA \& support terms &
+\textbf{N1=1, N2=1, W=1:} Lists onboarding/trading purposes, grievance officer, and AA consent revocation mechanics &
+\textbf{E=1, T=1, R-Score=2:} States post-purpose deletion in AA/support guidance and 8-year SEBI retention clock &
+Full binary coverage across entity documents ($\text{R-Score}=3$ jointly across AA Terms and Support FAQ; $\text{R-Score}=1$ on primary privacy policy in isolation). Fragmentation requires users to cross-check three pages. \\
+\addlinespace
 
-\textbf{2. RKSV Securities India Pvt.\ Ltd.\ (Upstox)}\newline
-\url{https://upstox.com/terms-of-use-and-privacy-policy/}
-&
-N1: 1\newline
-N2: 1\newline
-W: 1\newline
-E: 1\newline
-T: 0\newline
-S1: 1
-&
-\textbf{1}
-&
-\textit{Rights \& Nomination:} ``These rights may include, but are not limited to, the rights to information, access, rectification, erasure, objection, restriction of processing, right to nominate and the right to file a complaint.''\newline
-\textit{Withdrawal \& Workflow:} ``If the processing of Personal Information is based on the user's consent, the user retains the right to withdraw this consent at any time\ldots Upstox will ensure that any further processing of Personal Information ceases immediately upon the withdrawal of consent, except where otherwise permitted or required by law\ldots User can exercise their rights by contacting Upstox at `privacy@rksv.in'. Your request will be processed within 30 business days\ldots''\newline
-\textit{Post-Retention Erasure:} ``Once the retention period expires, we will securely delete or anonymise the data in accordance with industry best practices, unless extended retention is necessary for legitimate business purposes or to fulfill legal obligations.''
-&
-Demonstrates explicit DPDP rights terminology---naming \textit{erasure}, \textit{right to nominate}, \textit{immediate cessation of processing} upon withdrawal, and a 30-business-day processing window under DPDP Secs.~5--6 and 8(7). Coded \textbf{1} on R-Score because it pairs deletion with a broad legal and legitimate-business retention hedge without stating a numeric multi-year statutory retention clock ($\text{T}=0$) or separating raw AA payloads from core KYC audit records. \\
-\midrule
+RKSV Securities India Pvt.\ Ltd.\ (Upstox) \citep{upstox_audit_2026} &
+Primary Privacy Policy (updated DPDP-oriented structure) &
+DPDP Act, 2023; SEBI \& KYC/AML regulatory compliance &
+\textbf{N1=1, N2=1, W=1:} Explicit DPDP rights (access, correction, erasure, nomination), 30-business-day response window, and withdrawal cessation &
+\textbf{E=1, T=0, R-Score=1:} Commits to post-retention deletion or anonymization, subject to broad legitimate-business and legal retention proviso &
+Strongest single-page rights and withdrawal articulation, but omits a numeric retention clock ($\text{T}=0$), leaving the boundary between business retention and erasure open-ended. \\
+\addlinespace
 
-\textbf{3. Angel One Ltd.}\newline
-\url{https://www.angelone.in/privacypolicy}
-&
-N1: 1\newline
-N2: 0\newline
-W: 0\newline
-E: 0\newline
-T: 0\newline
-S1: 1
-&
-\textbf{0}
-&
-\textit{Collection \& Purpose:} ``Angel collects personally identifiable information while registering for Angel Account, Online Trading and Derivatives.''\newline
-\textit{Sharing \& Security:} ``Angel will preserve your personal information without selling or renting it to anyone. Only those people or companies will have access to the information who are authorized to do so. Angel will share your information only with your consent\ldots Your Angel Account Information is password-protected for your privacy and security.''\newline
-\textit{Edit \& Contact:} ``Angel provides the facility to edit your Account Information and preferences at any time\ldots You are invited to forward your queries and suggestions to feedback@angelbroking.com.''
-&
-Identifies derivatives registration ($\text{N1}=1$) and basic access/password controls ($\text{S1}=1$), but remains a concise pre-DPDP statement. In the customer-facing privacy notice, it omits a consent-withdrawal mechanism ($\text{W}=0$), post-purpose erasure commitment ($\text{E}=0$), numeric statutory retention duration ($\text{T}=0$), and explicit Data Principal rights/grievance escalation framework ($\text{N2}=0$), yielding $\text{R-Score}=0$. Corporate-secretarial document preservation policies outside the customer privacy notice are excluded per unit-of-analysis rules. \\
-\midrule
+Geojit Financial Services Ltd.\ \citep{geojit_audit_2026} &
+Primary Customer Privacy Policy &
+Indian statutory \& regulatory laws; SEBI/KYC obligations &
+\textbf{N1=1, N2=1, W=1:} Links processing to Indian statutory mandates, names CISO / privacy grievance contact, and notes service impact on withdrawal &
+\textbf{E=0, T=0, R-Score=1:} Anchors retention in statutory compliance without explicit post-purpose erasure commitment or numeric clock &
+Clear grievance accountability and statutory framing, but lacks explicit post-purpose erasure language ($\text{E}=0$) and concrete multi-year retention timelines ($\text{T}=0$). \\
+\addlinespace
 
-\textbf{4. Geojit Financial Services Ltd.}\newline
-\url{https://www.geojit.com/termsandguidelines}
-&
-N1: 1\newline
-N2: 1\newline
-W: 1\newline
-E: 0\newline
-T: 0\newline
-S1: 1
-&
-\textbf{1}
-&
-\textit{Purpose \& Legal Necessity:} ``Geojit shall ensure that the personal information collected will be used only to the extent it is necessary to administer our services in the best possible manner and what is required under the various regulations of Indian Laws.''\newline
-\textit{Withdrawal Consequence:} ``In case you do not provide your information or consent for usage of personal information or later on withdraw your consent for usage of the personal information so collected, Geojit reserves the right to not provide the services or to withdraw the services for which, the said information was sought.''\newline
-\textit{Grievance Officer:} ``Jojy P Joy, Chief Information Security Officer (CISO), Email: iss@geojit.com\ldots''
-&
-Links processing necessity to Indian statutory regulations ($\text{N1}=1$), designates a named Privacy Grievance Officer ($\text{N2}=1$), and states service consequences of consent withdrawal ($\text{W}=1$). Because the retrieved public text omits an explicit post-purpose erasure commitment ($\text{E}=0$) and cites ``various regulations of Indian Laws'' without a numeric SEBI/PMLA year clock ($\text{T}=0$), it is coded as a generic legal hedge ($\text{R-Score}=1$). \\
-\midrule
-
+Angel One Ltd.\ \citep{angelone_audit_2026} &
+Primary Customer Privacy Notice &
+Derivatives / securities onboarding and access security framing &
+\textbf{N1=1, N2=0, W=0:} Concise baseline notice covering account/derivatives onboarding without explicit DPDP rights or withdrawal mechanics &
+\textbf{E=0, T=0, R-Score=0:} No explicit post-purpose erasure clause or numeric statutory retention period in audited customer notice &
+Highest pre-May~2027 disclosure gap among sampled peers; requires substantial notice expansion across itemized purposes, rights, withdrawal, erasure, and retention clocks. \\
 \end{xltabular}
 \endgroup
 \end{landscape}
@@ -157,39 +197,33 @@ Links processing necessity to Indian statutory regulations ($\text{N1}=1$), desi
 \subsection{Empirical Findings from the Four-Brokerage Disclosure Audit}
 \label{subsec:broker_disclosure_results}
 
-Table~\ref{tab:broker_privacy_audit} summarizes the empirical coding of publicly accessible brokerage privacy and Account Aggregator (AA) disclosures across four Indian securities intermediaries---\textbf{Zerodha Broking Ltd.}, \textbf{RKSV Securities India Pvt.\ Ltd.\ (Upstox)}, \textbf{Angel One Ltd.}, and \textbf{Geojit Financial Services Ltd.}---based on live entity-level web snapshots captured on 4~December~2026 using zero synthetic data. Rather than observing internal database schemas or backend purge routines directly, the audit evaluates how each brokerage formally articulates data minimization, consent withdrawal, post-purpose erasure, and statutory retention obligations ahead of the 13~May~2027 commencement of substantive Data Fiduciary duties under the Digital Personal Data Protection (DPDP) Act, 2023 \citep{dpdp2023}.
+Across the 4~December~2026 snapshots (Table~\ref{tab:broker_privacy_audit} and Table~\ref{tab:n1_s1_rscore_summary_tbl}), all four brokerages record $\text{N1}=1$ and $\text{S1}=1$, yet none consolidates a numeric statutory retention clock, an explicit post-purpose AA erasure rule, and a clear boundary between ephemeral payloads and mandatory regulatory records inside a single primary notice ($\text{R-Score}=3$). Notice fragmentation is pervasive: retention and erasure rules often sit across separate AA terms, support articles, or statutory provisos rather than one unified lifecycle schedule.
 
-Across the four brokerages, disclosure maturity varies markedly across both binary DPDP/governance indicators ($\text{N1}$, $\text{N2}$, $\text{W}$, $\text{E}$, $\text{T}$, $\text{S1}$) and the ordinal retention-specificity scale ($\text{R-Score}$, 0--3). Every audited entity satisfies $\text{N1}=1$ and $\text{S1}=1$ in public text, indicating baseline acknowledgment of trading or derivatives onboarding and general access or account-security safeguards. Beyond these baseline elements, however, none of the four brokerages presents a single, unified customer privacy policy that simultaneously states a numeric statutory retention clock, specifies a post-purpose deletion rule for ephemeral AA income-verification payloads, and explicitly distinguishes mandatory regulatory audit records from non-statutory data under a unified $\text{R-Score}=3$ structure.
+\begin{itemize}
+  \item \textbf{Zerodha \citep{zerodha_audit_2026}:} Scores $1$ across all six indicators ($\text{N1}=\text{N2}=\text{W}=\text{E}=\text{T}=\text{S1}=1$) with an entity-level \textsc{R-Score} of $2$ (corresponding to $3$ jointly with AA terms and support guidance citing eight-year SEBI record retention, versus $1$ on its core privacy policy anchored in the Information Technology Act, 2000 \citep{ita2000} and SEBI rules \citep{sebi_record_keeping}).
+  \item \textbf{Upstox \citep{upstox_audit_2026}:} Records $\text{N1}=\text{N2}=\text{W}=\text{E}=\text{S1}=1$ and $\text{T}=0$ with \textsc{R-Score} $=1$, stating explicit DPDP-aligned rights (erasure, nomination, consent-withdrawal cessation, a 30-business-day response window, and post-retention deletion or anonymization) while retaining a broad retention and legitimate-business-purpose proviso rather than a numeric retention clock.
+  \item \textbf{Geojit \citep{geojit_audit_2026}:} Records $\text{N1}=\text{N2}=\text{W}=\text{S1}=1$ with $\text{E}=0$, $\text{T}=0$, and \textsc{R-Score} $=1$, linking processing to Indian statutory requirements, identifying a named Chief Information Security Officer / privacy grievance contact, and specifying service consequences upon consent withdrawal without stating a post-purpose erasure commitment or numeric retention period.
+  \item \textbf{Angel One \citep{angelone_audit_2026}:} Records $\text{N1}=1$ and $\text{S1}=1$ with $\text{N2}=\text{W}=\text{E}=\text{T}=0$ and \textsc{R-Score} $=0$, presenting a concise baseline notice referencing derivatives registration and access security without explicit withdrawal, erasure, numeric retention clocks, or Data Principal rights disclosures in the audited customer notice text.
+\end{itemize}
 
-\paragraph{Fragmented Lifecycle Separation vs.\ Unified Notice Architecture.}
-Zerodha \citep{zerodha_audit_2026} achieves the broadest coverage across the six binary indicators ($\text{N1}=\text{N2}=\text{W}=\text{E}=\text{T}=\text{S1}=1$) and receives $\text{R-Score}=2$, but this completeness requires reading multiple distinct public surfaces together. Its AA terms explicitly restrict FIU data use to income verification during account opening or segment activation and commit to secure deletion upon purpose completion or as required by applicable law, while its support documentation states that client records must be retained for at least eight years for regulatory audit and review in alignment with Securities and Exchange Board of India (SEBI) record-keeping rules \citep{sebi_record_keeping}. Because that lifecycle distinction is split across AA terms, support articles, and a primary privacy policy still anchored in Information Technology Act \citep{ita2000} and SEBI references \citep{sebi_record_keeping} rather than explicit Data Protection Board escalation wording, it is coded at $\text{R-Score}=2$ in the main table (with a note reflecting $\text{R-Score}=3$ when the AA terms and support guidance are evaluated jointly against the statutory seam, and $\text{R-Score}=1$ when the main privacy policy is evaluated in isolation).
-
-\paragraph{DPDP Rights Specificity Without Explicit Statutory Clocks.}
-Upstox \citep{upstox_audit_2026} and Geojit \citep{geojit_audit_2026} illustrate a complementary pattern ($\text{R-Score}=1$). Upstox \citep{upstox_audit_2026} demonstrates explicit DPDP rights terminology---including erasure, nomination, immediate cessation of consent-based processing upon withdrawal subject to legal exceptions, a 30-business-day processing window, and post-retention deletion or anonymization---but pairs deletion with a broad retention and legitimate-business-purpose proviso rather than stating an explicit multi-year statutory retention period ($\text{T}=0$) or separating raw AA payloads from core KYC audit records. Geojit \citep{geojit_audit_2026} similarly links data use to Indian statutory requirements, identifies a named Chief Information Security Officer / Privacy Grievance Officer, and specifies service consequences upon consent withdrawal ($\text{W}=1$), yet omits an explicit post-purpose erasure commitment ($\text{E}=0$) and relies on general statutory references rather than a numeric retention clock ($\text{T}=0$).
-
-\paragraph{Legacy Pre-DPDP Framing and Empirical Scope Boundaries.}
-Angel One's \citep{angelone_audit_2026} primary public privacy page ($\text{R-Score}=0$) remains a concise pre-DPDP statement that identifies derivatives registration and password/access controls but lacks explicit consent-withdrawal mechanics, post-purpose erasure commitments, numeric statutory retention clocks, and explicit Data Principal rights/grievance escalation disclosures in the retrieved customer notice text (excluding separate corporate-secretarial document retention policies outside the customer privacy notice). Taken together, these four cases show that while capital-market intermediaries recognize F\&O/derivatives onboarding and basic security hygiene, public disclosures often leave the boundary between \emph{purpose-bounded erasure} under DPDP Section~8(7) and \emph{multi-year statutory preservation} under SEBI \citep{sebi_record_keeping} and anti-money-laundering rules \citep{pmla2002} either unstated or dispersed across separate pages. Two scope limitations follow directly from this design: public web disclosures capture formal external commitments rather than internal data-lifecycle execution, and static public policy pages do not capture dynamic consent screens or AA consent-artefact prompts presented inside authenticated onboarding flows.
+Collectively, these findings show that statutory exemptions under DPDP Act, 2023 \citep{dpdp2023}, SEBI record-keeping \citep{sebi_record_keeping}, and PMLA, 2002 \citep{pmla2002} require explicit data-class separation so mandatory KRA, CKYCRR, and audit records remain preserved while non-exempt AA or onboarding data is purged once its purpose ends.
 
 \subsection{Compliance-Cost Implications and Governance Design for Brokerage Data Lifecycles}
 \label{subsec:broker_compliance_costs_governance}
 
-The disclosure patterns in Table~\ref{tab:broker_privacy_audit} carry direct economic and operational consequences for stockbrokers acting as Financial Information Users (FIUs) in Futures and Options (F\&O) income verification. Because raw financial payloads obtained through the Account Aggregator (AA) framework contain granular bank and income indicators---while statutory obligations under Securities and Exchange Board of India (SEBI) record-keeping rules \citep{sebi_record_keeping} and the Prevention of Money Laundering Act (PMLA) \citep{pmla2002} require preserving verifiable audit and Know Your Customer (KYC) evidence---brokerages face a structural trade-off between \emph{purpose-bounded minimization} under Section~8(7) of the Digital Personal Data Protection (DPDP) Act, 2023 \citep{dpdp2023} and \emph{multi-year regulatory retention}.
-
-From a compliance-economics perspective, treating raw statements, consent records, and statutory audit logs as a single undifferentiated archive raises exposure along two margins. First, retaining unnecessary raw transaction payloads expands the attack surface and potential breach-remediation and statutory-penalty exposure under DPDP security-safeguard and breach-notification provisions, while also increasing storage and Technical Service Provider (TSP) handling overhead across high-volume retail onboarding. Second, relying on generic legal hedges or fragmented disclosures across separate web pages increases friction during regulatory inspections, client data requests, and consent-revocation events. Conversely, sharing or reusing foundational governance controls---such as standardized consent-status tracking, role-based access boundaries, and deterministic retention/erasure triggers across onboarding workflows---can reduce marginal compliance costs as consent volumes scale.
-
-To align public disclosures and backend data lifecycles ahead of the 13~May~2027 substantive DPDP commencement date without relying on synthetic assumptions, four governance measures follow directly from this audit:
+To align operations ahead of the 13~May~2027 DPDP enforcement date while minimizing recurring archival and breach-exposure costs in Equation~\eqref{eq:compliance_cost}, retail brokerages should implement four structural controls:
 
 \begin{enumerate}
-  \item \textbf{Bifurcate Ephemeral Payloads from Statutory Audit Artifacts:} Separate short-lived AA income-verification inputs and derived eligibility flags from mandatory SEBI/PMLA books \citep{sebi_record_keeping,pmla2002}, KYC, and audit records, purging non-mandated raw payloads once eligibility verification is completed and logged.
-  \item \textbf{Synchronize Consent Withdrawal Across FIU and TSP Boundaries:} Propagate consent revocations and erasure instructions promptly from customer-facing and AA workflows to downstream microservices, analytics stores, and third-party TSPs, subject only to documented statutory retention holds.
-  \item \textbf{Consolidate Notice Clarity and Retention Clocks:} Align primary customer privacy notices, AA terms, and support documentation so data principals can clearly see purpose scope, withdrawal mechanics, grievance/escalation channels, and applicable statutory retention periods without conflicting or fragmented statements.
-  \item \textbf{Maintain Immutable, Auditable Lifecycle Logs:} Record consent artefacts, verification timestamps, access events, and deletion/retention actions in tamper-evident audit logs to support regulatory examinations and dispute resolution.
+  \item \textbf{Segregate Ephemeral FIU/AA Payloads from Statutory Archives:} Isolate raw bank statements, cash-flow analytics, and intermediate income-verification payloads retrieved via Account Aggregators from immutable SEBI \citep{sebi_record_keeping} and PMLA \citep{pmla2002} books, order/trade logs, and KRA/CKYCRR identity records. Once F\&O eligibility or onboarding verification is adjudicated and logged, purge non-exempt raw financial payloads automatically.
+  \item \textbf{Tag Mandatory Records with Explicit Statutory Retention Clocks:} Replace blanket business-need retention provisos with metadata-level statutory hold tags (e.g., eight-year SEBI books preservation or post-closure PMLA KYC windows) so automated deletion workflows purge non-exempt records without compromising regulatory examinations.
+  \item \textbf{Consolidate Notice Clarity and Retention Clocks:} Align primary customer privacy notices, AA terms, and support documentation so Data Principals can clearly see purpose scope, consent-withdrawal mechanics, grievance and escalation channels, and applicable statutory retention periods without conflicting or fragmented statements.
+  \item \textbf{Maintain Immutable, Auditable Lifecycle Logs:} Record consent artefacts, verification timestamps, access events, and deletion or statutory-retention actions in tamper-evident audit logs to support regulatory examinations, KRA/CKYCRR traceability, and dispute resolution.
 \end{enumerate}
 
 \section*{Summary of N1--S1 Indicators and R-Score}
 \label{sec:n1_s1_rscore_summary}
 
-Table~\ref{tab:n1_s1_rscore_summary_tbl} summarizes the six audited governance indicators (N1, N2, W, E, T, S1; 0 = Absent/Unspecified, 1 = Explicitly Stated) and ordinal retention-specificity scale (R-Score, 0--3) across Zerodha, Upstox, Angel One, and Geojit from public entity-level snapshots captured on 4~December~2026.
+Table~\ref{tab:n1_s1_rscore_summary_tbl} summarizes the six audited governance indicators (\textbf{N1}, \textbf{N2}, \textbf{W}, \textbf{E}, \textbf{T}, \textbf{S1}; $0 =$ Absent/Unspecified, $1 =$ Explicitly Stated) and ordinal retention-specificity scale (\textsc{R-Score}, $0$--$3$) across Zerodha, Upstox, Angel One, and Geojit from public entity-level snapshots captured on 4~December~2026 using zero synthetic data, reflecting how disclosures align with DPDP Act, 2023 obligations (ahead of the 13~May~2027 substantive Data Fiduciary milestone) alongside SEBI and PMLA record-keeping requirements \citep{dpdp2023,sebi_record_keeping,pmla2002}.
 
 \begin{table}[htbp]
 \centering
@@ -208,16 +242,17 @@ Geojit \citep{geojit_audit_2026} & 1 & 1 & 1 & 0 & 0 & 1 & 1 \\
 \bottomrule
 \end{tabularx}
 \endgroup
-\smallskip
-{\footnotesize \emph{Note.} Snapshot date: 4~December~2026; zero synthetic data. Assessed against phased DPDP Act, 2023 milestones (13~November~2025, 13~November~2026, and 13~May~2027 substantive Data Fiduciary obligations), KRA/CKYCRR and Account Aggregator (AA) / F\&O onboarding flows, and SEBI/PMLA multi-year retention clocks \citep{dpdp2023,sebi_record_keeping,pmla2002,ita2000}. \textsuperscript{\emph{a}}Scored 2 across entity-level disclosures (3 jointly with AA Terms and Support FAQ; 1 on privacy policy in isolation).}
+\vspace{4pt}
+
+\noindent{\footnotesize \emph{Note.} Snapshot date: 4~December~2026; zero synthetic data. Assessed against phased DPDP Act, 2023 milestones (13~November~2025, 13~November~2026, and 13~May~2027 substantive Data Fiduciary obligations), KRA/CKYCRR and Account Aggregator (AA) / F\&O onboarding flows, and SEBI/PMLA multi-year retention clocks \citep{dpdp2023,sebi_record_keeping,pmla2002,ita2000}. \textsuperscript{\emph{a}}Scored 2 across entity-level disclosures (3 jointly with AA Terms and Support FAQ; 1 on privacy policy in isolation).}
 \end{table}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+As Indian securities intermediaries prepare for the 13~May~2027 substantive enforcement of the DPDP Act, 2023, statutory exemptions under SEBI record-keeping regulations and PMLA, 2002 cannot be treated as a blanket exemption from data minimization or erasure. Empirical evidence from 4~December~2026 public disclosures across Zerodha, Upstox, Angel One, and Geojit reveals substantial variation in Data Principal rights articulation, withdrawal clarity, and retention specificity---alongside widespread fragmentation between primary privacy policies, AA terms, and support pages. By separating short-lived AA financial payloads from tagged statutory archives and consolidating retention schedules into transparent primary disclosures, brokerages can satisfy both investor data protection and regulatory auditability.
+
 \bibliographystyle{apalike}
 \bibliography{dpdp_sebi_brokerage_governance}
 
 \end{document}
-
-
-
-
-
-
