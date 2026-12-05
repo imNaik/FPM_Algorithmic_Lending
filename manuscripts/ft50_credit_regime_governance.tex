@@ -6,7 +6,8 @@
 \usepackage{setspace}
 \onehalfspacing
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs}
+\\usepackage{array}`r`n\\usepackage{booktabs}
+\usepackage[authoryear,round]{natbib}
 \usepackage{threeparttable}
 \usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
@@ -31,7 +32,7 @@ Automated credit scoring increasingly mediates household and commercial lending 
 \section{Introduction and Literature Framing}
 \label{sec:intro}
 
-Classic banking and credit-rationing theory shows that informational frictions, interest-rate sensitivity, and credit limits shape borrower access and quantity rationing when credit conditions tighten (Stiglitz and Weiss, 1981). Subsequent macro-finance and banking studies examine how capital requirements and risk-weight adjustments transmit through bank balance sheets and non-bank intermediaries into credit supply and risk-taking across cyclical regimes (Borio and Zhu, 2012; Acharya et al., 2020). In parallel, IS and algorithmic governance research on automated decision-making and fairness highlights that classification thresholds govern precision--recall and demographic disparity trade-offs, that institutional oversight and auditability shape compliance behavior, and that deploying scoring models without adaptive governance can amplify exclusion or unmonitored risk shifts (Kleinberg et al., 2018; Corbett-Davies et al., 2017; Cowgill and Tucker, 2020).
+Classic banking and credit-rationing theory shows that informational frictions, interest-rate sensitivity, and credit limits shape borrower access and quantity rationing when credit conditions tighten \citep{stiglitz1981credit}. Subsequent macro-finance and banking studies examine how capital requirements and risk-weight adjustments transmit through bank balance sheets and non-bank intermediaries into credit supply and risk-taking across cyclical regimes \citep{borio2012capital,acharya2020macroprudential}. In parallel, IS and algorithmic governance research on automated decision-making and fairness highlights that classification thresholds govern precision--recall and demographic disparity trade-offs, that institutional oversight and auditability shape compliance behavior, and that deploying scoring models without adaptive governance can amplify exclusion or unmonitored risk shifts \citep{kleinberg2018human,corbettdavies2017algorithmic,cowgill2020economics}.
 
 Despite rich literatures on credit rationing, capital regulation, and algorithmic fairness, three practical gaps persist in automated lending governance:
 \begin{enumerate}
@@ -114,15 +115,15 @@ Routing borderline or transition cases to human verification changes expected lo
 \begin{threeparttable}
 \caption{Proposition-to-Empirical-Audit Traceability Across Verified Artifacts}
 \label{tab:prop_audit_map}
-\begin{tabular}{p{2.2cm}p{5.0cm}p{6.2cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{4.25cm}>{\raggedright\arraybackslash}p{6.6cm}}
 \toprule
 Result & Governance Claim & Verified Audit Artifacts \\
 \midrule
-Proposition~\ref{prop:ft50_drift} & Tightening shifts cutoffs upward and alters approval rates and cohort disparities across thresholds $0.40$--$0.60$. & \texttt{rbi-sectoral-credit-risk-weights/outputs/table1\_bai\_perron\_breaks.csv}, \texttt{table2\_chow\_milestone\_tests.csv}, \texttt{table3\_twfe\_did\_results.csv}, \texttt{table6\_robustness\_and\_diagnostics.csv}; \texttt{eu-ai-act-credit-governance/outputs/credit\_fairness\_summary.csv}, \texttt{threshold\_fairness\_grid.csv}, \texttt{ecb\_bls\_trajectory.csv} \\
+Proposition~\ref{prop:ft50_drift} & Tightening shifts cutoffs upward and alters approval rates and cohort disparities across thresholds $0.40$--$0.60$. & \texttt{rbi-sectoral-credit-risk-weights/}\allowbreak\texttt{outputs/}\allowbreak\texttt{table1\_\allowbreak bai\_\allowbreak perron\_\allowbreak breaks.csv}, \texttt{table2\_\allowbreak chow\_\allowbreak milestone\_\allowbreak tests.csv}, \texttt{table3\_\allowbreak twfe\_\allowbreak did\_\allowbreak results.csv}, \texttt{table6\_\allowbreak robustness\_\allowbreak and\_\allowbreak diagnostics.csv}; \texttt{eu-ai-act-credit-governance/}\allowbreak\texttt{outputs/}\allowbreak\texttt{credit\_\allowbreak fairness\_\allowbreak summary.csv}, \texttt{threshold\_\allowbreak fairness\_\allowbreak grid.csv}, \texttt{ecb\_\allowbreak bls\_\allowbreak trajectory.csv} \\
 \addlinespace
-Proposition~\ref{prop:ft50_corridor} & Regime-indexed corridors and audit-backed penalties deter unapproved threshold or regime deviations. & \texttt{eu-ai-act-credit-governance/outputs/regime\_linked\_governance.csv}, \texttt{threshold\_governance\_optimal.csv}, \texttt{regime\_governance\_table.tex} \\
+Proposition~\ref{prop:ft50_corridor} & Regime-indexed corridors and audit-backed penalties deter unapproved threshold or regime deviations. & \texttt{eu-ai-act-credit-governance/}\allowbreak\texttt{outputs/}\allowbreak\texttt{regime\_\allowbreak linked\_\allowbreak governance.csv}, \texttt{threshold\_\allowbreak governance\_\allowbreak optimal.csv}, \texttt{regime\_\allowbreak governance\_\allowbreak table.tex} \\
 \addlinespace
-Proposition~\ref{prop:ft50_oversight} & Borderline and regime-transition review lowers net loss when expected penalty savings exceed review cost $c_H$. & \texttt{eu-ai-act-credit-governance/outputs/credit\_group\_metrics.csv}, \texttt{regime\_linked\_governance.csv}, \texttt{tables\_for\_paper.tex}, \texttt{regime\_governance\_table.tex} \\
+Proposition~\ref{prop:ft50_oversight} & Borderline and regime-transition review lowers net loss when expected penalty savings exceed review cost $c_H$. & \texttt{eu-ai-act-credit-governance/}\allowbreak\texttt{outputs/}\allowbreak\texttt{credit\_\allowbreak group\_\allowbreak metrics.csv}, \texttt{regime\_\allowbreak linked\_\allowbreak governance.csv}, \texttt{tables\_\allowbreak for\_\allowbreak paper.tex}, \texttt{regime\_\allowbreak governance\_\allowbreak table.tex} \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]
@@ -139,4 +140,10 @@ Proposition~\ref{prop:ft50_oversight} & Borderline and regime-transition review 
 
 Regime-aware underwriting governance connects macroprudential credit conditions with micro-level model thresholds and human oversight without relying on synthetic data. Future work can extend this framework with live post-April~1, 2027 RBI Standardised Approach rollout data, post-December~2, 2027 EU AI Act Chapter~III high-risk compliance audits, and larger-sample protected-group datasets to test whether corridor-bounded thresholds reduce default and fairness drift in production portfolios.
 
+
+\bibliographystyle{plainnat}
+\bibliography{ft50_credit_regime_governance}
+
 \end{document}
+
+
