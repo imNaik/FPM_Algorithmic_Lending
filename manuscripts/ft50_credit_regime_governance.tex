@@ -60,7 +60,7 @@ Chow milestone tests (\texttt{table2\_chow\_milestone\_tests.csv}) document sign
 
 In TWFE and DiD estimations (\texttt{table3\_twfe\_did\_results.csv}, $N = 656$), pooled post-treatment is $\hat{\beta} = -6.369\text{ pp}$ ($\text{SE} = 3.26$, $t = -1.954$, $p = 0.0507$, $R^2 = 0.4403$). Two-regime estimates yield $\hat{\beta}_{\text{tighten}} = -6.096\text{ pp}$ ($\text{SE} = 2.68$, $t = -2.274$, $p = 0.023$, $R^2 = 0.4404$) and $\hat{\beta}_{\text{rollback}} = -6.6\text{ pp}$ ($\text{SE} = 5.594$, $t = -1.18$, $p = 0.2381$). Sub-sector interactions ($R^2 = 0.4988$) show $-5.312\text{ pp}$ ($p = 0.0308$) and $-5.903\text{ pp}$ ($p = 0.0371$) for unsecured personal loans, $-4.61\text{ pp}$ ($p = 0.061$) and $-15.829\text{ pp}$ ($p = 0.0$) for credit cards, and $-8.367\text{ pp}$ ($p = 0.0007$) and $1.933\text{ pp}$ ($p = 0.4948$) for bank lending to NBFCs. Robustness diagnostics (\texttt{table6\_robustness\_and\_diagnostics.csv}) report Newey--West HAC ($\text{lag}=12$) $\hat{\beta}_{\text{tighten}} = -6.096\text{ pp}$ ($\text{SE} = 2.461$, $p = 0.0132$), wild cluster bootstrap (Webb 6-pt, $B = 1{,}999$) $p = 0.062$, and pre-BLAA HAC $\hat{\beta}_{\text{tighten}} = -6.096\text{ pp}$ ($\text{SE} = 2.189$, $p = 0.0054$), alongside a pre-period linear trend slope of $0.445\text{ pp}$ ($\text{SE} = 0.102$, $p = 0.0$) and a pre-sample placebo test at \texttt{2022-12} of $6.366\text{ pp}$ ($\text{SE} = 2.331$, $p = 0.0063$).
 
-\input{../rbi-sectoral-credit-risk-weights/outputs/tables_for_paper.tex}
+\input{_rbi_tables_scaled.tex}
 
 \begin{remark}[Identification Scope and April 2026 RBI Standardised Approach]
 Because pre-trend slope and placebo diagnostics are non-zero in the RBI panel, we interpret these results as regime-shift and structural-break evidence across bank and NBFC credit segments rather than an unconditional parallel-trends causal proof. Under the RBI's April~27, 2026 Standardised Approach Credit Risk Directions (effective April~1, 2027) \citep{rbi_standardised_approach_2026}, revised risk weights and credit conversion factors adjust marginal capital costs for incremental exposures, creating incentives to recalibrate underwriting cutoffs and credit mix ahead of implementation.
@@ -159,3 +159,4 @@ Regime-aware underwriting governance connects macroprudential credit conditions 
 \bibliography{ft50_credit_regime_governance}
 
 \end{document}
+
