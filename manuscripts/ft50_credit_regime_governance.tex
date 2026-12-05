@@ -1,0 +1,142 @@
+﻿\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Macroprudential Credit Regimes, Threshold-Induced Fairness Drift, and Mechanism-Design Governance in Algorithmic Lending}}
+\author{Manjunath Naik\\ISBR Business School (FPM)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Automated credit scoring increasingly mediates household and commercial lending decisions, yet classification cutoffs and oversight rules are typically evaluated as static design choices rather than regime-contingent governance mechanisms. Using strictly non-synthetic, reproducible pipelines and zero fabricated data, this paper examines how macro credit tightening relates to sectoral credit shifts, threshold-induced fairness drift, and compliance incentives. First, across a harmonized monthly panel of Reserve Bank of India (RBI) sectoral credit deployments from \texttt{2019-01} through \texttt{2026-10} ($94 \times 50$; $71$ bank and $6$ NBFC releases; $29{,}918$ parsed cells) alongside the RBI's April~27, 2026 Standardised Approach Credit Risk Directions (effective April~1, 2027), we report Bai--Perron breaks, Chow milestone tests, two-way fixed effects / difference-in-differences estimates, and pre-trend/placebo diagnostics. Second, linking European Central Bank Bank Lending Survey (\texttt{ECB BLS}, \texttt{U2} area series, \texttt{2023-Q3} to \texttt{2026-Q3}) trajectories with five-fold out-of-fold evaluations on South German Credit ($N = 1{,}000$) across \texttt{Logit}, \texttt{RF}, and \texttt{GBM} over thresholds from $0.40$ to $0.60$, we document how threshold tightening shifts approval rates and protected-group disparities (\texttt{dpd}, \texttt{dpr}, and \texttt{eod\_tpr\_gap} across \texttt{age\_cohort} and \texttt{foreign\_worker\_flag}). Third, we formalize a regime-linked governance mechanism $\mathcal{M} = \langle \tau^*(\omega_t), \mathcal{H}(\omega_t, \Delta_{\text{fair}}), \mathcal{A}_t \rangle$ aligned with EU AI Act Annex~III, Point~5(b) and Regulation~(EU)~2026/1744, while separating empirical findings from analytical mechanism properties.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Algorithmic lending governance; macroprudential risk weights; threshold fairness drift; mechanism design; EU AI Act Annex III 5(b); RBI credit panel.
+
+\section{Introduction and Literature Framing}
+\label{sec:intro}
+
+Classic banking and credit-rationing theory shows that informational frictions, interest-rate sensitivity, and credit limits shape borrower access and quantity rationing when credit conditions tighten (Stiglitz and Weiss, 1981). Subsequent macro-finance and banking studies examine how capital requirements and risk-weight adjustments transmit through bank balance sheets and non-bank intermediaries into credit supply and risk-taking across cyclical regimes (Borio and Zhu, 2012; Acharya et al., 2020). In parallel, IS and algorithmic governance research on automated decision-making and fairness highlights that classification thresholds govern precision--recall and demographic disparity trade-offs, that institutional oversight and auditability shape compliance behavior, and that deploying scoring models without adaptive governance can amplify exclusion or unmonitored risk shifts (Kleinberg et al., 2018; Corbett-Davies et al., 2017; Cowgill and Tucker, 2020).
+
+Despite rich literatures on credit rationing, capital regulation, and algorithmic fairness, three practical gaps persist in automated lending governance:
+\begin{enumerate}
+  \item \textbf{Static cutoffs under regime shifts:} Credit-scoring thresholds (such as a fixed $0.50$ cutoff) are rarely evaluated alongside macroprudential or credit-supply regime shifts (\texttt{RBI} sectoral risk-weight/break regimes and \texttt{ECB BLS} \texttt{U2} trajectories).
+  \item \textbf{Threshold-induced fairness drift:} Moving decision cutoffs across $[0.40, 0.60]$ alters approval rates and group disparities (\texttt{dpd}, \texttt{dpr}, \texttt{eod\_tpr\_gap}) even when underlying model parameters are unchanged.
+  \item \textbf{Governance and verification incentives:} Under EU AI Act Annex~III, Point~5(b) and Regulation~(EU)~2026/1744 (where Chapter~III high-risk duties for Annex~III credit scoring apply from December~2, 2027, alongside active Article~4 AI literacy and Article~50 transparency obligations), compliance requires binding threshold corridors, human-oversight triggers (Article~14), and audit logging (Article~12).
+\end{enumerate}
+
+\begin{remark}[What the Data Proves vs.\ What the Mechanism Proves]
+To maintain strict epistemic and zero-synthetic-data discipline, we separate empirical evidence from analytical mechanism claims:
+\begin{itemize}
+  \item \textbf{What the empirical data shows:} In Indian sectoral credit (\texttt{2019-01} to \texttt{2026-10}), structural breaks, milestone shifts, and TWFE/DiD estimates co-occur with regulatory and market regimes (subject to noted pre-trend and placebo diagnostics); on South German Credit ($N = 1{,}000$) and \texttt{ECB BLS} \texttt{U2} (\texttt{2023-Q3} to \texttt{2026-Q3}), out-of-fold model performance and fairness metrics vary systematically across decision thresholds ($0.40$--$0.60$) and protected cohorts (\texttt{age\_cohort}, \texttt{foreign\_worker\_flag}). Because South German Credit is a historical benchmark dataset with small subgroup counts (such as \texttt{foreign\_worker\_flag = yes}, $n = 37$) and differs jurisdictionally from Indian bank/NBFC credit data, the two empirical settings provide complementary cross-regime evidence rather than a single causal estimate across markets.
+  \item \textbf{What the mechanism proves:} Given stated payoff, threshold-corridor, and audit-sanction conditions (Propositions~\ref{prop:ft50_drift}--\ref{prop:ft50_oversight}), restricting cutoffs to regime-indexed intervals, enforcing audit-backed compliance penalties, and routing borderline or regime-shift cases to human review improve incentive alignment and expected governance loss relative to static or unmonitored cutoffs.
+\end{itemize}
+\end{remark}
+
+\section{Empirical Evidence I: RBI Sectoral Credit Regimes and Risk-Weight Shifts}
+\label{sec:rbi_evidence}
+
+Using the harmonized \texttt{2019-01} to \texttt{2026-10} RBI sectoral credit panel ($94 \times 50$; $29{,}918$ parsed cells across $71$ bank and $6$ NBFC releases), Bai--Perron break estimation (\texttt{table1\_bai\_perron\_breaks.csv}) identifies four optimal BIC breaks for \texttt{BANK\_PERS\_OTHER\_UNSECURED} (\texttt{2020-10}, \texttt{2021-07}, \texttt{2022-05}, \texttt{2024-06}; $\text{Sup}F = 47.43$; regime YoY growth path $14.1\% \to 7.0\% \to 16.5\% \to 23.4\% \to 10.5\%$), \texttt{BANK\_PERS\_CREDIT\_CARD} (\texttt{2020-12}, \texttt{2022-04}, \texttt{2024-07}, \texttt{2025-05}; $\text{Sup}F = 80.04$; $21.6\% \to 12.9\% \to 26.6\% \to 14.4\% \to 3.9\%$), and \texttt{BANK\_SERV\_NBFC} (\texttt{2020-10}, \texttt{2022-04}, \texttt{2023-12}, \texttt{2026-02}; $\text{Sup}F = 64.24$; $25.0\% \to 3.1\% \to 23.3\% \to 8.8\% \to 27.8\%$), and three breaks for \texttt{BANK\_PERS\_GOLD} (\texttt{2020-10}, \texttt{2021-10}, \texttt{2024-10}; $\text{Sup}F = 174.63$; $39.7\% \to 70.0\% \to 13.7\% \to 73.7\%$).
+
+Chow milestone tests (\texttt{table2\_chow\_milestone\_tests.csv}) document significant shifts across key milestones: \texttt{BANK\_PERS\_OTHER\_UNSECURED} shifts from $17.32\%$ to $12.28\%$ around \texttt{2023-12} (shift $-5.04\text{ pp}$, $F = 11.29$, $p = 0.0012$) and from $17.69\%$ to $10.81\%$ around \texttt{2024-05} (shift $-6.87\text{ pp}$, $F = 22.32$, $p = 0.0$); \texttt{BANK\_PERS\_CREDIT\_CARD} shifts by $-10.11\text{ pp}$ around \texttt{2023-12} ($21.11\%$ to $11.0\%$, $F = 29.34$, $p = 0.0$), $-12.86\text{ pp}$ around \texttt{2024-05} ($21.5\%$ to $8.64\%$, $F = 56.08$, $p = 0.0$), $-16.34\text{ pp}$ around \texttt{2025-04} ($20.58\%$ to $4.24\%$, $F = 83.3$, $p = 0.0$), and $-16.01\text{ pp}$ around \texttt{2025-12} ($18.94\%$ to $2.93\%$, $F = 37.62$, $p = 0.0$); and \texttt{BANK\_SERV\_NBFC} shifts by $+12.17\text{ pp}$ around \texttt{2025-12} ($13.3\%$ to $25.47\%$, $F = 14.03$, $p = 0.0003$).
+
+In TWFE and DiD estimations (\texttt{table3\_twfe\_did\_results.csv}, $N = 656$), pooled post-treatment is $\hat{\beta} = -6.369\text{ pp}$ ($\text{SE} = 3.26$, $t = -1.954$, $p = 0.0507$, $R^2 = 0.4403$). Two-regime estimates yield $\hat{\beta}_{\text{tighten}} = -6.096\text{ pp}$ ($\text{SE} = 2.68$, $t = -2.274$, $p = 0.023$, $R^2 = 0.4404$) and $\hat{\beta}_{\text{rollback}} = -6.6\text{ pp}$ ($\text{SE} = 5.594$, $t = -1.18$, $p = 0.2381$). Sub-sector interactions ($R^2 = 0.4988$) show $-5.312\text{ pp}$ ($p = 0.0308$) and $-5.903\text{ pp}$ ($p = 0.0371$) for unsecured personal loans, $-4.61\text{ pp}$ ($p = 0.061$) and $-15.829\text{ pp}$ ($p = 0.0$) for credit cards, and $-8.367\text{ pp}$ ($p = 0.0007$) and $1.933\text{ pp}$ ($p = 0.4948$) for bank lending to NBFCs. Robustness diagnostics (\texttt{table6\_robustness\_and\_diagnostics.csv}) report Newey--West HAC ($\text{lag}=12$) $\hat{\beta}_{\text{tighten}} = -6.096\text{ pp}$ ($\text{SE} = 2.461$, $p = 0.0132$), wild cluster bootstrap (Webb 6-pt, $B = 1{,}999$) $p = 0.062$, and pre-BLAA HAC $\hat{\beta}_{\text{tighten}} = -6.096\text{ pp}$ ($\text{SE} = 2.189$, $p = 0.0054$), alongside a pre-period linear trend slope of $0.445\text{ pp}$ ($\text{SE} = 0.102$, $p = 0.0$) and a pre-sample placebo test at \texttt{2022-12} of $6.366\text{ pp}$ ($\text{SE} = 2.331$, $p = 0.0063$).
+
+\input{../rbi-sectoral-credit-risk-weights/outputs/tables_for_paper.tex}
+
+\begin{remark}[Identification Scope and April 2026 RBI Standardised Approach]
+Because pre-trend slope and placebo diagnostics are non-zero in the RBI panel, we interpret these results as regime-shift and structural-break evidence across bank and NBFC credit segments rather than an unconditional parallel-trends causal proof. Under the RBI's April~27, 2026 Standardised Approach Credit Risk Directions (effective April~1, 2027), revised exposure-class risk weights and credit conversion factors adjust marginal capital costs for incremental exposures, creating incentives for lenders to recalibrate origination cutoffs and portfolio mix ahead of implementation.
+\end{remark}
+
+\section{Empirical Evidence II: Credit-Supply Regimes and Threshold Fairness Drift}
+\label{sec:eu_fairness_evidence}
+
+On South German Credit ($N = 1{,}000$), five-fold out-of-fold accuracy, Brier score, and AUC are $0.7590$, $0.1669$, and $0.7733$ for \texttt{Logit}; $0.7620$, $0.1628$, and $0.7885$ for \texttt{RF}; and $0.7600$, $0.1648$, and $0.7839$ for \texttt{GBM} (\texttt{credit\_model\_performance.csv}). Base good rates across \texttt{age\_cohort} are $0.5789$ (\texttt{18\_25}, $n = 190$), $0.7028$ (\texttt{26\_35}, $n = 397$), $0.7633$ (\texttt{36\_50}, $n = 300$), and $0.7257$ (\texttt{51\_plus}, $n = 113$), and across \texttt{foreign\_worker\_flag} are $0.6926$ (\texttt{no}, $n = 963$) versus $0.8919$ (\texttt{yes}, $n = 37$; small subgroup sample size noted).
+
+At the $0.50$ threshold (\texttt{credit\_fairness\_summary.csv}), \texttt{dpd} across \texttt{age\_cohort} is $0.1863$ (\texttt{Logit}, \texttt{dpr} $= 0.7834$, \texttt{eod\_tpr\_gap} $= 0.1086$), $0.1939$ (\texttt{RF}, \texttt{dpr} $= 0.7805$, \texttt{eod\_tpr\_gap} $= 0.1520$), and $0.1986$ (\texttt{GBM}, \texttt{dpr} $= 0.7638$, \texttt{eod\_tpr\_gap} $= 0.1450$); across \texttt{foreign\_worker\_flag}, \texttt{dpd} is $0.1973$ (\texttt{Logit}), $0.1090$ (\texttt{RF}), and $0.1567$ (\texttt{GBM}). Sweeping thresholds from $0.40$ to $0.60$ (\texttt{threshold\_fairness\_grid.csv}) shifts \texttt{Logit} approval rates from $0.8570$ to $0.7030$ while raising \texttt{age\_cohort} \texttt{dpd} from $0.0975$ to $0.2096$ and \texttt{foreign\_worker\_flag} \texttt{dpd} from $0.1485$ to $0.2803$. Over the same window, \texttt{ECB BLS} \texttt{U2} means (\texttt{ecb\_bls\_trajectory.csv}) move from $23.0850$ (\texttt{2023-Q3}, $n = 168$) to $22.5106$ (\texttt{2024-Q3}, $n = 168$, $\Delta_{\text{QoQ}} = -0.5744$), $21.0466$ (\texttt{2025-Q3}, $n = 480$, $\Delta_{\text{QoQ}} = -1.4640$, cumulative $-2.0384$), and $21.2267$ (\texttt{2026-Q3}, $n = 480$, $\Delta_{\text{QoQ}} = +0.1801$, cumulative $-1.8583$).
+
+\input{../eu-ai-act-credit-governance/outputs/tables_for_paper.tex}
+
+\section{Regime-Contingent Governance Mechanism}
+\label{sec:mechanism_design}
+
+Let observable macro/credit regime $\omega_t \in \Omega$ govern a lender's threshold choice $\tau_t \in [\underline{\tau}, \overline{\tau}]$, human-oversight rule $\mathcal{H}(\omega_t, \Delta_{\text{fair}})$, and audit record $\mathcal{A}_t$: $\mathcal{M} = \langle \tau^*(\omega_t), \mathcal{H}(\omega_t, \Delta_{\text{fair}}), \mathcal{A}_t \rangle$.
+
+\begin{assumption}[Payoff and Disparity Structure]
+\label{assump:payoff_disparity}
+For any threshold $\tau_t \in [\underline{\tau}, \overline{\tau}]$ and regime $\omega_t$, expected underwriting net payoff $\Pi(\tau_t, \omega_t)$ balances risk-adjusted lending margin against credit/capital costs under regime $\omega_t$, while disparity $\Delta_{\text{fair}}(\tau_t; \omega_t)$ is evaluated against a regime-admissible bound $\bar{\Delta}(\omega_t)$ and an accuracy floor.
+\end{assumption}
+
+\begin{proposition}[Tightening-Induced Threshold and Disparity Drift]
+\label{prop:ft50_drift}
+Under Assumption~\ref{assump:payoff_disparity}, when prudential tightening or credit-supply contraction lowers the marginal net return on lower-score applicants, an unconstrained lender shifts its privately chosen cutoff upward ($\tau_t^{\text{priv}}$), which compresses approval rates and raises cohort disparity $\Delta_{\text{fair}}(\tau_t; \omega_t)$ whenever threshold sensitivity differs across groups (as illustrated by threshold sweeps from $0.40$ to $0.60$ on \texttt{age\_cohort} and \texttt{foreign\_worker\_flag}).
+\end{proposition}
+
+\begin{proof}[Proof Sketch]
+Higher marginal risk or capital cost reduces expected net return on marginal applicants near the approval boundary, raising the cutoff needed for positive expected return. Because score distributions and approval elasticities differ across protected cohorts, raising the cutoff changes group approval probabilities and true-positive rates unevenly, increasing \texttt{dpd} or \texttt{eod\_tpr\_gap}.
+\end{proof}
+
+\begin{proposition}[Incentive-Compatible Regime Threshold Corridors]
+\label{prop:ft50_corridor}
+Restricting $\tau_t$ to a pre-specified regime corridor $\mathcal{T}(\omega_t) = [\tau_{\min}(\omega_t), \tau_{\max}(\omega_t)]$ that meets the accuracy floor and fairness cap $\bar{\Delta}(\omega_t)$, backed by audit penalty $\Phi_t$ enforced via $\mathcal{A}_t$, induces compliance whenever $\Phi_t$ exceeds the lender's unilateral gain from deviating outside $\mathcal{T}(\omega_t)$ or misreporting $\omega_t$.
+\end{proposition}
+
+\begin{proof}[Proof Sketch]
+Any deviation $\tilde{\tau} \notin \mathcal{T}(\omega_t)$ or misreported regime $\tilde{\omega}_t \neq \omega_t$ risks detection through regime logs $\mathcal{A}_t$ and regulatory audit. When expected sanction $\Phi_t$ exceeds the private payoff gain from deviation, selecting $\tau_t^*(\omega_t) \in \mathcal{T}(\omega_t)$ under true $\omega_t$ maximizes expected net payoff.
+\end{proof}
+
+\begin{proposition}[Targeted Human Oversight on Regime Shifts and Borderline Cases]
+\label{prop:ft50_oversight}
+When a regime transition ($\omega_{t-1} \neq \omega_t$) or threshold sweep places applicants near the boundary within $[\tau_t - \delta, \tau_t + \delta]$ and disparity approaches $\bar{\Delta}(\omega_t)$, routing borderline/transition cases to human review with cost $c_H$ under $\mathcal{H}(\omega_t, \Delta_{\text{fair}})$ reduces total governance loss whenever expected error and disparity penalty savings exceed $c_H$ per routed case.
+\end{proposition}
+
+\begin{proof}[Proof Sketch]
+Routing borderline or transition cases to human verification changes expected loss by $\Delta L_i + c_H$ per case $i$; whenever average expected penalty reduction exceeds $c_H$, net governance loss strictly falls while $\mathcal{A}_t$ preserves auditability aligned with EU AI Act Article~14 and Article~12.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Proposition-to-Empirical-Audit Traceability Across Verified Artifacts}
+\label{tab:prop_audit_map}
+\begin{tabular}{p{2.2cm}p{5.0cm}p{6.2cm}}
+\toprule
+Result & Governance Claim & Verified Audit Artifacts \\
+\midrule
+Proposition~\ref{prop:ft50_drift} & Tightening shifts cutoffs upward and alters approval rates and cohort disparities across thresholds $0.40$--$0.60$. & \texttt{rbi-sectoral-credit-risk-weights/outputs/table1\_bai\_perron\_breaks.csv}, \texttt{table2\_chow\_milestone\_tests.csv}, \texttt{table3\_twfe\_did\_results.csv}, \texttt{table6\_robustness\_and\_diagnostics.csv}; \texttt{eu-ai-act-credit-governance/outputs/credit\_fairness\_summary.csv}, \texttt{threshold\_fairness\_grid.csv}, \texttt{ecb\_bls\_trajectory.csv} \\
+\addlinespace
+Proposition~\ref{prop:ft50_corridor} & Regime-indexed corridors and audit-backed penalties deter unapproved threshold or regime deviations. & \texttt{eu-ai-act-credit-governance/outputs/regime\_linked\_governance.csv}, \texttt{threshold\_governance\_optimal.csv}, \texttt{regime\_governance\_table.tex} \\
+\addlinespace
+Proposition~\ref{prop:ft50_oversight} & Borderline and regime-transition review lowers net loss when expected penalty savings exceed review cost $c_H$. & \texttt{eu-ai-act-credit-governance/outputs/credit\_group\_metrics.csv}, \texttt{regime\_linked\_governance.csv}, \texttt{tables\_for\_paper.tex}, \texttt{regime\_governance\_table.tex} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Note:} Zero synthetic data; every cited artifact is generated from verified public datasets and pipeline runs.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\input{../eu-ai-act-credit-governance/outputs/regime_governance_table.tex}
+
+\section{Conclusion and Future Research}
+\label{sec:conclusion}
+
+Regime-aware underwriting governance connects macroprudential credit conditions with micro-level model thresholds and human oversight without relying on synthetic data. Future work can extend this framework with live post-April~1, 2027 RBI Standardised Approach rollout data, post-December~2, 2027 EU AI Act Chapter~III high-risk compliance audits, and larger-sample protected-group datasets to test whether corridor-bounded thresholds reduce default and fairness drift in production portfolios.
+
+\end{document}
