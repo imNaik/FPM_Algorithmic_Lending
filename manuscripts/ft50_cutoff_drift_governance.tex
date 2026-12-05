@@ -39,6 +39,15 @@ We address this by pairing macroprudential and out-of-fold scoring evidence with
   \item \textbf{Tamper-evident audit logs ($\mathcal{A}_t$):} Recording regime state, active cutoff, fairness metrics, and human overrides so accountability does not depend on ex-post reconstruction.
 \end{enumerate}
 
+
+\section{Related Literature and Regulatory Context}
+\label{sec:ft50_literature}
+
+This paper sits at the intersection of prudential credit regulation, threshold-sensitive algorithmic fairness, and incentive-compatible governance across shifting credit regimes.
+
+First, on the prudential side, capital risk weights and credit-risk rules shape how banks allocate credit across sectors and borrower tiers. In India, the Reserve Bank of India (RBI) issued the \emph{Commercial Banks -- Capital Charge for Credit Risk -- Standardised Approach Directions, 2026} (\texttt{RBI/DOR/2026-27/397}, dated April~27, 2026, taking effect April~1, 2027) alongside sectoral credit deployment disclosures across commercial banks and non-banking financial companies (NBFCs) \cite{rbi_sa_2026}. In the euro area, the European Central Bank (ECB) Bank Lending Survey tracks bank credit standards and lending conditions across quarters \cite{ecb_bls_2026}. Our empirical work connects sectoral credit shifts in the RBI panel (\texttt{2019-01} to \texttt{2026-10}) to regime-linked cutoff governance without claiming causal equivalence across jurisdictions.
+
+Second, on the algorithmic governance side, statutory rules increasingly treat credit scoring of natural persons as a high-risk activity requiring risk management, logging, and human oversight. Under the European Union Artificial Intelligence Act (Regulation (EU) 2024/1689), creditworthiness and credit-scoring systems fall under Annex~III, Point~5(b), with high-risk application timelines for Annex~III systems aligned to December~2, 2027 under Regulation~(EU)~2026/1744 \cite{eu_ai_act_2024,eu_omnibus_2026}. Empirical fairness studies also rely on corrected benchmark credit records rather than legacy miscodings, as documented by Gr{\"o}mping \cite{groemping_2019} for the South German Credit dataset \cite{uci_south_german_credit_2019}. Where prior work often treats model estimation and threshold choice in isolation, we model how threshold shifts under changing regimes alter group disparities and how corridor bounds, human escalation, and audit logs align incentives.
 \section{The Economic Mechanism: Thresholds, Regimes, and Trade-Offs}
 \label{sec:ft50_mechanism}
 
@@ -110,5 +119,9 @@ A credible governance paper must state where its evidence stops:
 \end{itemize}
 
 Effective credit AI governance does not come from chasing a single accuracy score or writing static policy memos. It comes from pairing regime-aware threshold bounds, targeted human escalation on uncertain or shifting cases, and auditable regime and override records---so lenders can adapt to shifting credit regimes without losing sight of fairness or accountability.
+
+
+\bibliographystyle{apalike}
+\bibliography{ft50_cutoff_drift_governance}
 
 \end{document}
