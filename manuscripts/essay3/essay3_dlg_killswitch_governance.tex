@@ -1,4 +1,4 @@
-﻿\documentclass[11pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
 \usepackage{longtable}
@@ -125,5 +125,31 @@ Stressed\_Drift & 0.08 & 0.100 & 0.0532 & 0 & 0.20 & 0.00500 & 0.0825 & 0.0800 &
     \item \textbf{Pairing Statutory DLG Caps with Kill-Switches Rather Than Unbounded Loss Shifting:} Because statutory DLG caps limit credit guarantee recovery and uncapped loss shifting can render LSP participation non-viable under stress (\texttt{LSP\_Net\_Payoff} $< 0$ in \texttt{Stressed\_Drift} at $\overline{\mathrm{DLG}} = 0.08$), automated kill-switches serve as a complementary governance tool---curtailing risky model routing early ($-0.18$ attenuation when triggered) rather than relying solely on ex-post loss recovery.
     \item \textbf{Operationalizing RBI Model Risk Management (2026) and EU AI Act Oversight:} Translating \texttt{Gov\_Risk\_Score} into auditable pre-committed triggers---combining fairness/audit disparity (\texttt{EO\_Gap}, bounded under privacy constraints) with portfolio loss and drift metrics---gives REs a transparent rule for model suspension, fallback routing, and human escalation aligned with model-risk governance and high-risk AI oversight.
 \end{enumerate}
+
+
+\subsection{Cross-Essay Synthesis and Governance Matrix}
+\label{sec:cross_essay_synthesis}
+
+Our empirical research across \texttt{rbi-sectoral-credit-risk-weights}, \texttt{eu-ai-act-credit-governance}, and \texttt{dpdp\_sebi\_brokerage\_governance} examines three coupled governance layers of algorithmic lending and financial intermediation: macroprudential credit and capital incentives, regime-linked scoring thresholds and group fairness, and data-retention/erasure commitments under overlapping statutory regimes.
+
+In the first workstream, the RBI sectoral credit panel (\texttt{2019-01} to \texttt{2026-10}, covering 71 bank and 6 NBFC workbooks) tests structural breaks, TWFE/CITS shifts, and bank-versus-NBFC credit dynamics across risk-weight regimes. In the second workstream, the EU AI Act credit-governance pipeline evaluates five-fold out-of-fold \texttt{Logit}, \texttt{RF}, and \texttt{GBM} models across \texttt{age\_cohort} and \texttt{foreign\_worker\_flag} on South German Credit alongside ECB Bank Lending Survey regimes (\texttt{2023-Q3} to \texttt{2026-Q3}), assessing threshold stability and demographic parity (\texttt{dpd}, \texttt{dpr}) across tightening and rebound phases. In the third workstream, the eight-brokerage DPDP--SEBI audit evaluates \texttt{N1--S1} indicators and \texttt{R-Score} (0--3) across discount/API-first and bank-sponsored intermediaries ahead of the 13~May~2027 commencement of Phase~3 substantive DPDP Rules~2025 duties, contrasting post-purpose erasure under DPDP Section~8(7) and Rule~8 with multi-year SEBI record-keeping and PMLA obligations.
+
+Taken together, these layers establish a unified mechanism-design perspective: macroprudential risk weights shape credit supply and strategic incentives, regime-invariant or state-contingent decision thresholds govern model behavior under high-risk AI oversight, and explicit retention-versus-erasure rules (\texttt{R-Score}) constrain hidden data persistence and preserve verifiable auditability.
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-Essay Governance Matrix Across Verified Empirical Workstreams}
+\label{tab:cross_essay_governance_matrix}
+\small
+\begin{tabular}{p{2.6cm}p{3.2cm}p{3.2cm}p{4.1cm}}
+\toprule
+\textbf{Workstream} & \textbf{Empirical Scope} & \textbf{Key Governance Metrics} & \textbf{Regulatory \& Mechanism Link} \\
+\midrule
+RBI Sectoral Credit \& Risk Weights & Bank and NBFC sectoral panel (\texttt{2019-01} to \texttt{2026-10}; 71 bank, 6 NBFC workbooks) & Structural breaks, TWFE/CITS, HAC/bootstrap checks, bank vs.\ NBFC growth & Captures macroprudential capital/credit shifts that alter lender incentives and credit allocation. \\
+EU AI Act Credit Governance & South German Credit (5-fold OOF) \& ECB BLS (\texttt{2023-Q3} to \texttt{2026-Q3}) & \texttt{Logit}, \texttt{RF}, \texttt{GBM} accuracy, \texttt{dpd}, \texttt{dpr}, threshold grid & Evaluates threshold stability and fairness across credit regimes under EU AI Act Annex~III oversight. \\
+DPDP--SEBI Brokerage Audit & 8 Indian intermediaries audited on primary disclosures (4-firm pilot + 4 expansion) & Binary \texttt{N1--S1} (\texttt{N1}, \texttt{N2}, \texttt{W}, \texttt{E}, \texttt{T}, \texttt{S1}) and \texttt{R-Score} (0--3) & Contrasts DPDP Section~8(7) / Rule~8 erasure (13~May~2027) with SEBI/PMLA statutory retention. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \end{document}
