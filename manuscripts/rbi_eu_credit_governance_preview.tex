@@ -1,33 +1,21 @@
-\documentclass[12pt,a4paper]{article}
+﻿\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
 \usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{threeparttable}
+\usepackage{pdflscape}
 \usepackage{array}
+\usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
 
 \begin{document}
-
-\section{Macroprudential Credit Regimes and High-Risk Scoring Governance}
-\label{sec:rbi_eu_bridge}
-
-This synthesis note links two empirical workstreams in our algorithmic lending governance research: the RBI sectoral credit and risk-weight panel (\texttt{rbi-sectoral-credit-risk-weights}, covering \texttt{2019-01} to \texttt{2026-10} across 71 bank and 6 NBFC workbooks) and the EU AI Act credit-governance pipeline (\texttt{eu-ai-act-credit-governance}, evaluating five-fold out-of-fold models on South German Credit alongside ECB Bank Lending Survey regimes from \texttt{2023-Q3} to \texttt{2026-Q3}).
-
-Across the RBI sectoral credit panel, structural breaks, TWFE/CITS estimates, and bank-versus-NBFC growth comparisons trace how sectoral credit expansion and prudential risk-weight adjustments reshape institutional risk exposure over time. In parallel, under high-risk credit-scoring oversight in Annex~III, point~5(b) of the EU AI Act (as amended with respect to Annex~III application dates under Regulation~(EU)~2026/1744 toward 2~December~2027), out-of-fold evaluation of \texttt{Logit}, \texttt{RF}, and \texttt{GBM} across \texttt{age\_cohort} and \texttt{foreign\_worker\_flag} over ECB Bank Lending Survey regimes (\texttt{2023-Q3} to \texttt{2026-Q3}) tests whether selected classification thresholds (\texttt{0.40} or \texttt{0.45}) and group parity metrics (\texttt{dpd}, \texttt{dpr}) remain stable as credit conditions shift between tightening and rebound phases.
-
-For the full three-pillar synthesis---including formal mechanism-design propositions linking macroprudential risk weights, \texttt{DLG\_Cap} kill-switch rules, and eight-brokerage DPDP--SEBI data-retention/erasure governance (\texttt{N1--S1} and \texttt{R-Score} ahead of the 13~May~2027 Phase~3 commencement of substantive DPDP Rules~2025 duties)---see \texttt{cross\_essay\_synthesis.tex} and \texttt{essay3\_dlg\_killswitch\_governance.tex}.
-
-\begin{table}[htbp]
-\centering
-\caption{Bridge Between RBI Sectoral Credit Dynamics and EU AI Act Regime Governance}
-\label{tab:rbi_eu_regime_bridge}
-\small
-\begin{tabular}{p{3.0cm}p{3.4cm}p{3.3cm}p{3.4cm}}
-\toprule
-\textbf{Empirical Layer} & \textbf{Sample \& Horizon} & \textbf{Core Diagnostics} & \textbf{Governance Relevance} \\
-\midrule
-RBI Sectoral Credit \& Risk Weights & Bank and NBFC panel (\texttt{2019-01} to \texttt{2026-10}; 71 bank, 6 NBFC workbooks) & Structural breaks, TWFE/CITS, bank vs.\ NBFC growth & Tracks credit-cycle and risk-weight shifts affecting lender risk incentives. \\
-EU AI Act Credit Scoring \& ECB BLS & South German Credit (5-fold OOF) \& ECB BLS (\texttt{2023-Q3} to \texttt{2026-Q3}) & \texttt{Logit}, \texttt{RF}, \texttt{GBM} accuracy, \texttt{dpd}, \texttt{dpr}, threshold grid & Tests threshold invariance and parity across credit regimes under Annex~III. \\
-\bottomrule
-\end{tabular}
-\end{table}
-
+\input{rbi_eu_credit_governance_synthesis.tex}
 \end{document}
