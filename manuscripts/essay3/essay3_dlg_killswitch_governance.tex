@@ -152,4 +152,22 @@ DPDP--SEBI Brokerage Audit & 8 Indian intermediaries audited on primary disclosu
 \end{tabular}
 \end{table}
 
+
+\subsection{Formal Mechanism-Design Propositions Across Empirical Governance Layers}
+\label{subsec:mechanism_design_propositions}
+
+To link our empirical evidence across macroprudential credit panels, regime-linked scoring thresholds, brokerage retention disclosures, and \texttt{DLG\_Cap} kill-switch rules into a unified game-theoretic framework, we state three propositions connecting strategic incentives, regulatory clocks, and auditability.
+
+\medskip
+\noindent\textbf{Proposition 1 (Macroprudential Risk Weights and Bounded Kill-Switch Discipline).}
+\emph{When sectoral credit risk weights and institutional funding conditions shift across credit cycles (as captured in our \texttt{2019-01} to \texttt{2026-10} RBI bank and NBFC sectoral credit panel), an unbounded or unmonitored loss-absorption arrangement creates incentives to shift risk toward higher-variance exposures. Binding intermediary risk via \texttt{DLG\_Cap} and enforcing automated kill-switch triggers across governance risk thresholds (\texttt{0.025}, \texttt{0.050}, \texttt{0.100}) narrows late-cycle risk-shifting payoffs and aligns origination incentives with prudential capital constraints.}
+
+\medskip
+\noindent\textbf{Proposition 2 (Regime-Linked Threshold Governance and Fairness Stability).}
+\emph{Under high-risk credit-scoring oversight aligned with EU AI Act Annex~III and Regulation~(EU)~2026/1744, governance rules must remain auditable across macro-credit regimes (ECB Bank Lending Survey trajectories from \texttt{2023-Q3} through \texttt{2026-Q3}). Where five-fold out-of-fold model selection (\texttt{Logit}, \texttt{RF}, \texttt{GBM}) across \texttt{age\_cohort} and \texttt{foreign\_worker\_flag} exhibits stable threshold selection (\texttt{0.40} or \texttt{0.45}) and group parity metrics (\texttt{dpd}, \texttt{dpr}) across tightening and rebound phases, pre-committed threshold rules constrain ad-hoc threshold manipulation while preserving regime-level auditability.}
+
+\medskip
+\noindent\textbf{Proposition 3 (Retention-Clock Separation and Post-Purpose Erasure).}
+\emph{Ahead of the 13~May~2027 Phase~3 commencement of substantive DPDP Act~2023 and DPDP Rules~2025 obligations, coarse retention clauses that conflate statutory audit duties (SEBI record-keeping and PMLA~2002) with general operational or marketing use preserve post-purpose data option value. Mechanisms that separate mandatory regulatory retention clocks (\texttt{T}=1) from verifiable consent withdrawal and post-purpose erasure (\texttt{W}=1, \texttt{E}=1 under DPDP Section~8(7) and Rule~8, elevating \texttt{R-Score} toward~3) reduce hidden data persistence and strengthen downstream model auditability.}
+
 \end{document}
